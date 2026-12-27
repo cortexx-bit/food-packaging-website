@@ -16,6 +16,7 @@ function check(link, file) {
 }
 function visit(node, file) {
   for (const attr of node.attrs ?? []) {
+    if (attr.name === 'srcset') for (const src of attr.value.split(',')) check(src.trim().split(/\s+/)[0], file)
     if (['href', 'src', 'action'].includes(attr.name)) check(attr.value, file)
   }
   for (const child of node.childNodes ?? []) visit(child, file)

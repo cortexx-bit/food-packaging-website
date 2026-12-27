@@ -25,7 +25,10 @@ export function validate({products, categories, departments, brands, site}) {
     unique(group, 'slug')
     for (const item of group) assert(text(item.name) && slug(item.slug), 'Invalid name or slug ' + item.slug)
   }
-  for (const item of [...categories, ...departments]) assert(text(item.description), item.slug)
+  for (const item of [...categories, ...departments]) {
+    assert(text(item.description),item.slug)
+    if (item.image) checkImage(item.image)
+  }
   for (const c of categories) assert(departments.some(d => d.slug === c.department), 'Unknown department ' + c.department)
   unique(products, 'id')
   unique(products, 'sku')

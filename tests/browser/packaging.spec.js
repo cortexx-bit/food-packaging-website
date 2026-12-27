@@ -1,19 +1,21 @@
 import { test, expect } from '@playwright/test'
-import { read } from '../../scripts/site.mjs'
+import { read } from '../../scripts/data.mjs'
+const {products} = read('products')
+const burgers = products.filter(p => p.categories.includes('burger-boxes'))
 test.beforeEach(async ({page}) => {
   await page.route('**/*', r => r.request().url().startsWith('http://127.0.0.1:4260/') ? r.continue() : r.abort())
 })
 test('catalogue, menu and quotation', async ({page}) => {
-  await page.goto('/products.html')
+  await page.goto('/products/')
   await page.locator('#silktide-banner .reject-all').click()
-  await expect(page.locator('.product-card-image')).toHaveCount(10)
+  await expect(page.locator('.product-card-image')).toHaveCount(Math.min(products.length,12))
   await page.locator('#products-dropdown-button').press('Enter')
-  await page.getByRole('link',{name:'Burger Boxes',exact:true}).click()
-  await expect(page.locator('.product-card-image')).toHaveCount(6)
-  await expect(page.locator('.product-card-image').first()).toHaveAttribute('alt',read('products').products[0].images.grid_image.alt)
+  await page.locator('#products-dropdown').getByText('Burger Boxes',{exact:true}).click()
+  await expect(page.locator('.product-card-image')).toHaveCount(Math.min(burgers.length,12))
+  await expect(page.locator('.product-card-image').first()).toHaveAttribute('alt',burgers[0].images.grid_image.alt)
   await page.locator('.product-card-image').first().click()
   await page.locator('#request-quote-btn').click()
-  await expect(page.locator('#email-title')).toHaveValue(/Quote request for KMZ/)
+  await expect(page.locator('#email-title')).toHaveValue('Quote request for '+burgers[0].sku)
   await expect(page.locator('#google-map')).toBeHidden()
 })
 test('mobile, gallery and sample', async ({page}) => {

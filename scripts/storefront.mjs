@@ -1,5 +1,5 @@
 import { icon, escape as e, json } from '../src/utils/html.js'
-import { categoryUrl, departmentUrl, productUrl, contactUrl, visible, packLabel } from '../src/services/catalogue.js'
+import { categoryUrl, departmentUrl, contactUrl, visible, packLabel } from '../src/services/catalogue.js'
 import { card, addButton, brandName } from '../src/components/product-card.js'
 import { visit } from './layout.mjs'
 
@@ -20,7 +20,7 @@ export function home(db) {
     const ids = group.department ? [group.slug] : categories.filter(c => c.department === group.slug).map(c => c.slug)
     const members = available.filter(p => p.categories.some(id => ids.includes(id)))
     if (!members.length) return ''
-    const image = group.image || members[0].images.gallery_images?.[0]?.src || members[0].images.grid_image.src
+    const image = group.image || members[0].images.gallery_images?.[0]?.thumbnail || members[0].images.grid_image.src
     return `<a href="${group.department ? categoryUrl(group) : departmentUrl(group)}">
       <h3>${e(group.name)}</h3><span>${icon('arrow')}</span>
       <img width="200" height="200" src="${e(image)}" alt=""></a>`
@@ -30,7 +30,9 @@ export function home(db) {
       <h1>${e(site.headline)} <em>${e(site.highlight)}</em></h1>
       <p>${e(site.intro)}</p>
       <div class="actions"><a href="/products/" class="btn gold">Browse products ${icon('arrow')}</a><a href="#visit">${icon('pin')} Find us</a></div></div></div>
-      <img src="${e(site.hero)}" width="1536" height="1024" fetchpriority="high" alt="${e(site.hero_alt)}">
+      <picture>${site.hero === '/img/takeaway.webp' ? '<source media="(max-width: 680px)" srcset="/img/takeaway-720.webp">' : ''}
+        <img src="${e(site.hero)}" width="1536" height="1024" fetchpriority="high" alt="${e(site.hero_alt)}">
+      </picture>
     </section>
     <section class="wrap shelf groups"><div class="between"><h2>Shop by ${departments.length > 1 ? 'department' : 'category'}</h2>
       <a class="more" href="/products/">All products ${icon('arrow')}</a></div>
@@ -88,10 +90,10 @@ export function detail(db, p) {
       <strong>${e(packLabel(p))}</strong><p>${e(p.full_description)}</p>
       ${p.availability === 'enquire' ? '<p>Contact us to confirm availability.</p>' : ''}
       ${p.special_offer ? '<strong>Special offer · Request current pricing</strong>' : ''}
-      <div class="purchase">${visible(p) ? '<label>Quantity <input type="number" min="1" step="1" value="1" id="product-quantity"></label>' : ''}${addButton(p)}</div>
+      <div class="purchase">${visible(p) ? '<label>Quantity <input type="number" min="1" required step="1" value="1" id="product-quantity"></label>' : ''}${addButton(p)}</div>
       <div class="actions"><a id="request-quote-btn" href="${e(contactUrl(p))}">Request a quote</a>
       ${p.sample_available && visible(p) ? `<a id="request-sample-btn" href="${e(contactUrl(p,true))}">Request a free sample</a>` : ''}
-      <a href="https://wa.me/${db.site.whatsapp}?text=${encodeURIComponent('Enquiry about ' + p.sku)}">WhatsApp</a></div>
+      <a href="https://wa.me/${e(db.site.whatsapp)}?text=${encodeURIComponent('Enquiry about ' + p.sku)}">WhatsApp</a></div>
       ${p.attributes?.length ? `<h2>Specifications</h2><dl>${p.attributes.map(a => `<div><dt>${e(a.name)}</dt><dd>${e(a.value)}</dd></div>`).join('')}</dl>` : ''}
       <p class="tags">${categories.map(c=>`<a href="${categoryUrl(c)}">${e(c.name)}</a>`).join(' · ')}</p>
     </section></div></div>${collection(db,'Related products',related)}`

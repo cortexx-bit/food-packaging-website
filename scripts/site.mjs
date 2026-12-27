@@ -13,12 +13,14 @@ export function routes(db) {
       <a href="/products/" class="btn primary">Browse products</a></section>${visit(db.site)}`}],
     ['/contact.html',{title:'Contact us',render:() => {
       const {site} = db
-      const map = db.mapsKey && 'https://www.google.com/maps/embed/v1/place?key=' + encodeURIComponent(db.mapsKey) + '&q=' + encodeURIComponent(site.coordinates)
+      const map = db.mapsKey ? 'https://www.google.com/maps/embed/v1/place?key=' + encodeURIComponent(db.mapsKey) + '&q=' + encodeURIComponent(site.coordinates) : ''
       return `<section class="wrap page split"><div><h1>Contact us</h1><p class="lead">Ask about product sizes, availability, quotes or samples.</p>
+        <p id="quote-list" hidden><a href="/enquiry.html">Request a quote for the products on my list</a></p>
         <p><a href="mailto:${e(site.email)}">${e(site.email)}</a></p><p><a href="${phone(site)}">${e(site.phone)}</a></p>
-        <a class="btn outline" href="https://wa.me/${site.whatsapp}">Chat on WhatsApp</a></div>${form()}</section>${visit(site,map)}`
+        <a class="btn outline" href="https://wa.me/${e(site.whatsapp)}">Chat on WhatsApp</a></div>${form()}</section>${visit(site,map)}`
     }}],
     ['/enquiry.html',{title:'My list',private:true,render: () => `<section class="wrap page"><h1>My list</h1>
+      <noscript><p>Your list needs JavaScript. You can <a href="/contact.html">send an enquiry</a> with the products and quantities in your message.</p></noscript>
       <div class="split" id="enquiry" data-whatsapp="${e(db.site.whatsapp)}">
       <section><p>Request a quote for your selection. Our team will confirm prices and availability before you order.</p>
       <div id="items" aria-live="polite"></div><div class="actions"><a href="/products/">Continue shopping</a>
@@ -28,7 +30,7 @@ export function routes(db) {
       <details id="copy" hidden><summary>Copy product list</summary><textarea readonly rows="6" aria-label="List to copy"></textarea><button class="under">Copy to clipboard</button></details></section>
       <div id="send" hidden><h2>Request a quote</h2>${form(true)}</div></div></section>`}],
     ['/thank-you.html',{title:'Thank you',private:true,render:()=>`<section class="wrap page narrow"><h1>Thank you for your enquiry</h1><p>We’ll get back to you shortly.</p>
-      <div class="actions"><a class="btn primary" href="/products/">View products</a><a href="https://wa.me/${db.site.whatsapp}">WhatsApp</a></div></section>`}],
+      <div class="actions"><a class="btn primary" href="/products/">View products</a><a href="https://wa.me/${e(db.site.whatsapp)}">WhatsApp</a></div></section>`}],
     ['/404.html',{title:'Page not found',private:true,render:()=>'<section class="wrap page"><h1>Page not found</h1><a href="/products/">Browse all products</a></section>'}]
   ])
   for (const [slug,title] of [['privacy','Privacy policy'],['cookie-policy','Cookie policy'],['terms-of-use','Terms of use']]) {

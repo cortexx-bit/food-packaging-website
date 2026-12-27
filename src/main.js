@@ -3,6 +3,7 @@ import { gallery } from './components/product-gallery.js'
 import { cataloguePage } from './products.js'
 import { imagePath } from './utils/dom.js'
 import './contact.js'
+import { listPath } from './enquiry.js'
 
 const legacy = document.querySelector('#legacy')
 if (legacy) {
@@ -10,7 +11,7 @@ if (legacy) {
   const params = new URLSearchParams(location.search)
   const path = new Map(links).get(param ? params.get(param) : '')
   if (param) params.delete(param)
-  location.replace((path || '/404.html') + (params.size ? '?' + params : ''))
+  location.replace(listPath((path || '/404.html') + (params.size ? '?' + params : '')))
 }
 
 const panel = document.getElementById('products-dropdown')

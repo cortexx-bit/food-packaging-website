@@ -3,7 +3,7 @@ import { packLabel, productUrl, visible } from '../services/catalogue.js'
 
 export const brandName = (p, db) => db.brands.find(b => b.slug === p.brand)?.name || ''
 export function addButton(p) {
-  return visible(p) ? `<button class="add" data-add="${e(p.id)}" aria-label="Add ${e(p.name)} to list">${icon('plus')} Add to list</button>` : '<span class="unavailable">Unavailable</span>'
+  return visible(p) ? `<button class="add" data-add="${e(p.id)}" aria-label="Add to list · ${e(p.name)} · ${e(p.sku)}">${icon('plus')} Add to list</button>` : '<span class="unavailable">Unavailable</span>'
 }
 export function card(p, db) {
   const image = p.images.grid_image

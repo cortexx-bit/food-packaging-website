@@ -74,3 +74,5 @@
 #items {margin:24px 0}
 #copy,#whatsapp {margin-top:1rem}
 #copy textarea {margin:12px 0}
+
+.panel .btn + .under {display:block;margin-top:1rem}

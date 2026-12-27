@@ -1,6 +1,5 @@
 @font-face{font-family:Inter;src:url(/fonts/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(/fonts/Inter-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:Inter;src:url(/fonts/Inter-Bold.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter-Bold.woff2) format("woff2");font-weight:600 900;font-display:swap}
 
 :root {
   --pine:#063f32;
@@ -34,7 +33,7 @@ h3 {font-size:1.22rem;letter-spacing:-.028em}
 }
 .between {justify-content:space-between}
 .actions {gap:1.5rem;flex-wrap:wrap}
-.btn,.add,.list-link {min-height:46px;justify-content:center;display:inline-flex;padding:.75rem 1.35rem;border-radius:9px;font-weight:700;line-height:1.3;transition:background-color .15s}
+.btn,.add,.list-link {min-height:46px;justify-content:center;display:inline-flex;padding:.75rem 1.35rem;border-radius:9px;font-weight:700;line-height:1.3;transition:background-color .15s ease}
 .btn:hover,.add:hover,.list-link:hover {filter:brightness(1.07)}
 .primary,.list-link,.add {background:var(--forest);color:white}
 .gold {background:var(--gold);color:var(--ink)}
@@ -92,7 +91,7 @@ h3 {font-size:1.22rem;letter-spacing:-.028em}
 .tiles a:nth-child(4n+4){background:#fbe5d8}
 .tiles h3 {max-width:65%;font-size:clamp(1rem,1.5vw,1.36rem)}
 .tiles span {display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:white;color:var(--pine)}
-.tiles img {position:absolute;right:-14%;bottom:-20%;width:71%;height:112%;object-fit:contain;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse closest-side,#000 48%,transparent 100%);transform:rotate(-12deg);z-index:-1;transition:transform .25s}
+.tiles img {position:absolute;right:-14%;bottom:-20%;width:71%;height:112%;object-fit:contain;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 50% 50% at center,#000 44%,transparent 99%);transform:rotate(-12deg);z-index:-1;transition:transform .25s}
 .tiles a:hover img {transform:rotate(-7deg) scale(1.05)}
 .visit {display:grid;grid-template-columns:1.35fr 1fr;align-items:center;overflow:hidden;border-radius:var(--round);background:var(--paper);margin-block:60px}
 .visit>div {padding:clamp(28px,4vw,68px)}

@@ -3,9 +3,9 @@ import { categoryUrl, departmentUrl } from '../src/services/catalogue.js'
 
 export const phone = site => 'tel:' + site.phone.replace(/[ ()-]/g, '')
 export const directions = site => 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(site.coordinates)
-const logo = site => `<a class="wordmark" href="/" aria-label="${e(site.name)} home">${site.logo
+const logo = site => `<a class="wordmark" href="/">${site.logo
   ? `<img src="${e(site.logo)}" alt="${e(site.name)}">`
-  : `<b>${e(site.name)}</b><span>Cash &amp; Carry</span>`}</a>`
+  : `<b>${e(site.name)}</b><span>Cash &amp; Carry</span>`}<i class="sr-only"> home</i></a>`
 
 export function header({site, departments, categories}) {
   const links = departments.map(d => `<section><a href="${departmentUrl(d)}">${e(d.name)}</a>
@@ -39,7 +39,7 @@ export function visit(site, embed = false) {
     <p>${site.hours ? e(site.hours) : 'Please call to confirm opening hours before travelling.'}</p>
     <div class="actions"><a class="btn primary" id="directions" href="${directions(site)}" rel="noopener" target="_blank">Get directions ${icon('arrow')}</a>
     <a href="${phone(site)}">${icon('phone')} ${e(site.phone)}</a></div></div>
-    <img width="480" height="320" loading="lazy" src="/img/about-us-unloading.webp" alt="Unloading packaging at the warehouse">
+    <img width="480" height="320" loading="lazy" src="/img/about-us-unloading-640.webp" alt="Unloading packaging at the warehouse">
     ${embed ? `<iframe id="google-map" hidden loading="lazy" title="Warehouse location" referrerpolicy="strict-origin-when-cross-origin" data-embed="${e(embed)}"></iframe>` : ''}
   </section>`
 }

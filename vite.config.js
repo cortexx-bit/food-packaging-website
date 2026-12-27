@@ -4,6 +4,17 @@ import { readFileSync } from 'node:fs'
 import { catalogue } from './scripts/data.mjs'
 import { routes, render, filename, extraFiles } from './scripts/site.mjs'
 
+// A static Vite server cannot deliver Netlify Forms submissions.
+function localForms(server) {
+  server.middlewares.use((req,res,next) => {
+    if (req.method !== 'POST') return next()
+    const path = new URL(req.url,'http://localhost').pathname
+    if (!['/', '/thank-you.html'].includes(path)) return next()
+    res.writeHead(405, { 'Content-Type':'text/plain; charset=utf-8' })
+    res.end('This local preview cannot send enquiries. No message was sent.')
+  })
+}
+
 export default defineConfig(({mode}) => {
   const mapsKey = loadEnv(mode,process.cwd()).VITE_MAPS_EMBED_KEY
   const data = () => ({...catalogue(), mapsKey})
@@ -12,13 +23,16 @@ export default defineConfig(({mode}) => {
     plugins:[tailwindcss(), {
       name:'wholesale-pages',
       enforce:'post',
+      configurePreviewServer: localForms,
       configureServer(server) {
+        localForms(server)
         server.middlewares.use(async (req,res,next) => {
           try {
             const url = new URL(req.url,'http://localhost')
             const path = url.pathname.replace(/\/index\.html$/, '/')
             const resource = ['/robots.txt','/favicon/site.webmanifest','/sitemap.xml'].includes(path)
-            if (!resource && (!req.headers.accept?.includes('text/html') || path.startsWith('/admin'))) return next()
+            const document = path === '/' || path.endsWith('.html') || /^\/(products|product)(\/|$)/.test(path)
+            if (path.startsWith('/admin') || (!resource && !document && !req.headers.accept?.includes('text/html'))) return next()
             const db = data()
             const pages = routes(db)
             if (resource) {

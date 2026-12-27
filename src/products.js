@@ -1,3 +1,4 @@
+import { listPath } from './enquiry.js'
 import { searchRows } from './services/catalogue.js'
 import { element } from './utils/dom.js'
 
@@ -61,13 +62,13 @@ export function cataloguePage() {
     if (event.key === 'Escape' && form.classList.contains('expanded')) { panel(false); toggle.focus() }
   })
   form.onsubmit = event => { event.preventDefault(); panel(false); update() }
-  form.onreset = event => { event.preventDefault(); location.assign('/products/') }
+  form.onreset = event => { event.preventDefault(); location.assign(listPath('/products/')) }
   function change(event) {
     if (event.target.name === 'department') controls.category.value = ''
     if (!isRoot && ['department','category'].includes(event.target.name)) {
       const params = new URLSearchParams(new FormData(form))
       if (search.value) params.set('q',search.value)
-      location.assign('/products/?'+params)
+      location.assign(listPath('/products/?'+params))
     } else update()
   }
   form.onchange = change
