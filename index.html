@@ -13,131 +13,14 @@
       type="font/woff2"
       crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" id="silktide-consent-manager-css" href="/cookie-banner/silktide-consent-manager.css">
-    <script src="/cookie-banner/silktide-consent-manager.js"></script>
-    <script>
-      silktideCookieBannerManager.updateCookieBannerConfig({
-        background: {
-          showBackground: true
-        },
-        cookieIcon: {
-          position: "bottomRight"
-        },
-        cookieTypes: [
-          {
-            id: "necessary",
-            name: "Necessary",
-            description: "<p>These cookies are necessary for the website to function properly and cannot be switched off. They help with things like logging in and setting your privacy preferences.</p>",
-            required: true,
-            onAccept: function() {
-              console.log('Add logic for the required Necessary here');
-            }
-          },
-          {
-            id: "analytics",
-            name: "Analytics",
-            description: "<p>These cookies help us improve the site by tracking which pages are most popular and how visitors move around the site.</p>",
-            required: false,
-            onAccept: function() {
-              if (typeof gtag === 'function') {
-                gtag('consent', 'update', {
-                  analytics_storage: 'granted',
-                });
-              }
-              if (window.dataLayer && typeof dataLayer.push === 'function') {
-                dataLayer.push({
-                  'event': 'consent_accepted_analytics',
-                });
-              }
-            },
-            onReject: function() {
-              if (typeof gtag === 'function') {
-                gtag('consent', 'update', {
-                  analytics_storage: 'denied',
-                });
-              }
-            }
-          },
-          {
-            id: "functional",
-            name: "Functional",
-            description: "<p>These cookies provide extra features and personalization to improve your\n experience. They may be set by us or by partners whose services we use.</p>",
-            required: false,
-            onAccept: function() {
-              if (typeof gtag === 'function') {
-                gtag('consent', 'update', {
-                  functionality_storage: 'granted',
-                });
-              }
-              if (window.dataLayer && typeof dataLayer.push === 'function') {
-                dataLayer.push({
-                  'event': 'consent_accepted_functional',
-                });
-              }
-            },
-            onReject: function() {
-              if (typeof gtag === 'function') {
-                gtag('consent', 'update', {
-                  functionality_storage: 'denied',
-                });
-              }
-            }
-          },
-          {
-            id: "advertising",
-            name: "Advertising",
-            description: "<span _ngcontent-ng-c3227742768=\"\" class=\"router-outlet-wrapper ng-tns-c3227742768-0\"><span _ngcontent-ng-c1352109670=\"\" class=\"ng-star-inserted\">These\n cookies may be set through our site by our advertising partners, such \nas Google. They may be used by those companies to build a profile of \nyour interests and show you relevant adverts on other sites. They do not\n store directly personal information, but are based on uniquely \nidentifying your browser and internet device. If you do not allow these \ncookies, you will experience less targeted advertising.</span></span>",
-            required: false,
-            onAccept: function() {
-              if (typeof gtag === 'function') {
-                gtag('consent', 'update', {
-                  ad_storage: 'granted',
-                  ad_user_data: 'granted',
-                  ad_personalization: 'granted',
-                });
-              }
-              if (window.dataLayer && typeof dataLayer.push === 'function') {
-                dataLayer.push({
-                  'event': 'consent_accepted_advertising',
-                });
-              }
-            },
-            onReject: function() {
-              if (typeof gtag === 'function') {
-                gtag('consent', 'update', {
-                  ad_storage: 'denied',
-                  ad_user_data: 'denied',
-                  ad_personalization: 'denied',
-                });
-              }
-            }
-          }
-        ],
-        text: {
-          banner: {
-            description: "<p>We use cookies on our site to enhance your user experience, provide personalized content, and analyze our traffic. <a href=\"https://your-website.com/cookie-policy\" target=\"_blank\">Cookie Policy.</a></p>",
-            acceptAllButtonText: "Accept all",
-            acceptAllButtonAccessibleLabel: "Accept all cookies",
-            rejectNonEssentialButtonText: "Reject non-essential",
-            rejectNonEssentialButtonAccessibleLabel: "Reject non-essential",
-            preferencesButtonText: "Preferences",
-            preferencesButtonAccessibleLabel: "Toggle preferences"
-          },
-          preferences: {
-            title: "Customize your cookie preferences",
-            description: "<p>We respect your right to privacy. You can choose not to allow some types of cookies. Your cookie preferences will apply across our website.</p>",
-            creditLinkText: "Get this banner for free",
-            creditLinkAccessibleLabel: "Get this banner for free"
-          }
-        }
-      });
-      </script>
+
     <title>KMZ Packaging | Compostable Takeaway Packaging Supplier UK</title>
     <meta name="description" content="Quality, food-safe takeaway packaging for UK businesses. Durable, eco-friendly containers designed to protect your brand and keep food fresh.">
+    <!-- site-head -->
   </head>
 
 <body class="font-inter">
-  <div data-include="./partials/_header.html"></div>
+  <!-- header -->
 
   <main>
     <section class="hero-section relative w-full h-[600px] md:h-[700px] flex items-center justify-center">
@@ -233,7 +116,7 @@
                 HP10 Extra Large Hinged Clamshell Containers
               </h3>
               <p class="text-[var(--color-text)] text-sm leading-relaxed">
-                The HP10 is our largest clamshell, built to handle serious portions and combo meals with confidence.
+                A 900 ml bagasse clamshell for large portions and takeaway meals.
               </p>
             </div>
           </a>
@@ -489,7 +372,7 @@
         </p>
 
         <div class="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-2xl mx-auto">
-          <a href="https://wa.me/447907652100" target="_blank"
+          <a href="https://wa.me/447907652100" target="_blank" rel="noopener"
             class="w-full sm:w-auto bg-green-700 text-white font-bold py-4 px-8 rounded-lg hover:bg-green-800 transition-colors text-lg text-center">
             WhatsApp: Chat Now
           </a>
@@ -502,7 +385,7 @@
     </section>
   </main>
 
-  <div data-include="./partials/_footer.html"></div>
+  <!-- footer -->
 
   <script type="module" src="/src/main.js"></script>
 </body>

@@ -809,6 +809,7 @@ class SilktideCookieBanner {
   }
 
   function initCookieBanner() {
+    try { window.localStorage.getItem("silktideCookieBanner_InitialChoice"); } catch { return; }
     if (!cookieBanner) {
       cookieBanner = new SilktideCookieBanner(config); // Pass config to the CookieBanner instance
     }
