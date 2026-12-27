@@ -9,131 +9,13 @@
   <link rel="manifest" href="/favicon/site.webmanifest">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
-  <link rel="stylesheet" id="silktide-consent-manager-css" href="/cookie-banner/silktide-consent-manager.css">
-  <script src="/cookie-banner/silktide-consent-manager.js"></script>
-  <script>
-    silktideCookieBannerManager.updateCookieBannerConfig({
-      background: {
-        showBackground: true
-      },
-      cookieIcon: {
-        position: "bottomRight"
-      },
-      cookieTypes: [
-        {
-          id: "necessary",
-          name: "Necessary",
-          description: "<p>These cookies are necessary for the website to function properly and cannot be switched off. They help with things like logging in and setting your privacy preferences.</p>",
-          required: true,
-          onAccept: function() {
-            console.log('Add logic for the required Necessary here');
-          }
-        },
-        {
-          id: "analytics",
-          name: "Analytics",
-          description: "<p>These cookies help us improve the site by tracking which pages are most popular and how visitors move around the site.</p>",
-          required: false,
-          onAccept: function() {
-            if (typeof gtag === 'function') {
-              gtag('consent', 'update', {
-                analytics_storage: 'granted',
-              });
-            }
-            if (window.dataLayer && typeof dataLayer.push === 'function') {
-              dataLayer.push({
-                'event': 'consent_accepted_analytics',
-              });
-            }
-          },
-          onReject: function() {
-            if (typeof gtag === 'function') {
-              gtag('consent', 'update', {
-                analytics_storage: 'denied',
-              });
-            }
-          }
-        },
-        {
-          id: "functional",
-          name: "Functional",
-          description: "<p>These cookies provide extra features and personalization to improve your\n experience. They may be set by us or by partners whose services we use.</p>",
-          required: false,
-          onAccept: function() {
-            if (typeof gtag === 'function') {
-              gtag('consent', 'update', {
-                functionality_storage: 'granted',
-              });
-            }
-            if (window.dataLayer && typeof dataLayer.push === 'function') {
-              dataLayer.push({
-                'event': 'consent_accepted_functional',
-              });
-            }
-          },
-          onReject: function() {
-            if (typeof gtag === 'function') {
-              gtag('consent', 'update', {
-                functionality_storage: 'denied',
-              });
-            }
-          }
-        },
-        {
-          id: "advertising",
-          name: "Advertising",
-          description: "<span _ngcontent-ng-c3227742768=\"\" class=\"router-outlet-wrapper ng-tns-c3227742768-0\"><span _ngcontent-ng-c1352109670=\"\" class=\"ng-star-inserted\">These\n cookies may be set through our site by our advertising partners, such \nas Google. They may be used by those companies to build a profile of \nyour interests and show you relevant adverts on other sites. They do not\n store directly personal information, but are based on uniquely \nidentifying your browser and internet device. If you do not allow these \ncookies, you will experience less targeted advertising.</span></span>",
-          required: false,
-          onAccept: function() {
-            if (typeof gtag === 'function') {
-              gtag('consent', 'update', {
-                ad_storage: 'granted',
-                ad_user_data: 'granted',
-                ad_personalization: 'granted',
-              });
-            }
-            if (window.dataLayer && typeof dataLayer.push === 'function') {
-              dataLayer.push({
-                'event': 'consent_accepted_advertising',
-              });
-            }
-          },
-          onReject: function() {
-            if (typeof gtag === 'function') {
-              gtag('consent', 'update', {
-                ad_storage: 'denied',
-                ad_user_data: 'denied',
-                ad_personalization: 'denied',
-              });
-            }
-          }
-        }
-      ],
-      text: {
-        banner: {
-          description: "<p>We use cookies on our site to enhance your user experience, provide personalized content, and analyze our traffic. <a href=\"https://your-website.com/cookie-policy\" target=\"_blank\">Cookie Policy.</a></p>",
-          acceptAllButtonText: "Accept all",
-          acceptAllButtonAccessibleLabel: "Accept all cookies",
-          rejectNonEssentialButtonText: "Reject non-essential",
-          rejectNonEssentialButtonAccessibleLabel: "Reject non-essential",
-          preferencesButtonText: "Preferences",
-          preferencesButtonAccessibleLabel: "Toggle preferences"
-        },
-        preferences: {
-          title: "Customize your cookie preferences",
-          description: "<p>We respect your right to privacy. You can choose not to allow some types of cookies. Your cookie preferences will apply across our website.</p>",
-          creditLinkText: "Get this banner for free",
-          creditLinkAccessibleLabel: "Get this banner for free"
-        }
-      }
-    });
-    </script>
+
   <title>Food Packaging Product — KMZ Packaging</title>
-</head>
+  <!-- site-head -->
+  </head>
 
 <body class="font-inter">
-  <div data-include="./partials/_header.html"></div>
+  <!-- header -->
 
   <main>
     <section class="py-16 md:py-24 bg-white">
@@ -153,11 +35,11 @@
           </ol>
         </nav>
 
-        <div id="product-loading" class="text-center py-12">
+        <div id="product-loading" role="status" class="text-center py-12">
           <p class="text-[var(--color-text)]">Loading product...</p>
         </div>
 
-        <div id="product-not-found" class="text-center py-12 hidden">
+        <div id="product-not-found" role="alert" class="text-center py-12 hidden">
           <h1 class="text-3xl font-bold text-[var(--color-text)] mb-4">Product Not Found</h1>
           <p class="text-[var(--color-text)] mb-8">The product you're looking for doesn't exist.</p>
           <a href="/products.html"
@@ -173,7 +55,7 @@
               <div class="relative mb-4 max-w-lg mx-auto">
                 <div class="aspect-square bg-gray-100 rounded-lg overflow-hidden border border-gray-200 cursor-pointer relative group">
                   <a id="main-image-link" href="" data-caption="" class="block w-full h-full">
-                    <img id="main-product-image" src="" alt="Product image" fetchpriority="high" decoding="async"
+                    <img id="main-product-image" alt="Product image" fetchpriority="high" decoding="async"
                       class="w-full h-full object-contain p-2 transition-transform duration-300 ease-out group-hover:scale-105">
                     <div class="absolute top-3 right-3 bg-black bg-opacity-50 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
                       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -203,45 +85,12 @@
                 <span class="font-bold">Categories:</span> <span id="product-categories"></span>
               </p>
 
-              <div class="mb-6">
-                <h2 class="text-xl font-bold text-[var(--color-text)] mb-4">Key Features</h2>
-                <div class="space-y-4">
-                  <div class="flex items-start gap-3">
-                    <img src="/img/save-the-world.png" alt="Compostable" class="w-8 h-8 flex-shrink-0 mt-1">
-                    <p class="text-[var(--color-text)]">
-                      <span class="font-semibold">100% Compostable & Sustainable:</span> Made from natural sugarcane
-                      bagasse.
-                    </p>
-                  </div>
-                  <div class="flex items-start gap-3">
-                    <img src="/img/oil-free.png" alt="Grease Resistant" class="w-8 h-8 flex-shrink-0 mt-1">
-                    <p class="text-[var(--color-text)]">
-                      <span class="font-semibold">Grease & Water Resistant:</span> Perfect for hot, crispy, or saucy
-                      foods.
-                    </p>
-                  </div>
-                  <div class="flex items-start gap-3">
-                    <img src="/img/microwave-safe.png" alt="Microwave Safe" class="w-8 h-8 flex-shrink-0 mt-1">
-                    <p class="text-[var(--color-text)]">
-                      <span class="font-semibold">Microwave & Freezer Safe:</span> Versatile for a wide range of uses.
-                    </p>
-                  </div>
-                  <div class="flex items-start gap-3">
-                    <img src="/img/link.png" alt="Sturdy" class="w-8 h-8 flex-shrink-0 mt-1">
-                    <p class="text-[var(--color-text)]">
-                      <span class="font-semibold">Sturdy & Secure:</span> Rigid construction with a secure locking
-                      mechanism.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
               <div class="flex flex-col sm:flex-row gap-4">
                 <a id="request-quote-btn" href="/contact.html"
                   class="flex-1 bg-[var(--color-primary)] text-white font-bold py-4 px-8 rounded-lg hover:bg-[#1557B8] transition-colors text-center">
                   Request Quote
                 </a>
-                <a href="https://wa.me/447907652100" target="_blank"
+                <a href="https://wa.me/447907652100" target="_blank" rel="noopener"
                   class="flex-1 bg-green-700 text-white font-bold py-4 px-8 rounded-lg hover:bg-green-800 transition-colors text-center inline-flex items-center justify-center gap-2">
                   <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -278,70 +127,15 @@
             </div>
           </div>
 
-          <div class="mt-12 pt-8 border-t border-gray-300">
-            <h2 class="text-2xl text-center font-bold text-[var(--color-text)] mb-4">Why Choose Sustainable Bagasse?
-            </h2>
-            <p class="text-lg text-center text-[var(--color-text)] mb-8 max-w-3xl mx-auto">
-              Our packaging isn't just effective; it's a responsible choice for your business and the environment.
-              Here's why bagasse is the superior material for modern food service industry.
-            </p>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div class="text-center">
-                <div class="flex justify-center mb-4">
-                  <div class="w-20 h-20 rounded-full bg-[#F5F7FA] flex items-center justify-center">
-                    <img src="/img/recycle.png" alt="Recycle" class="w-10 h-10">
-                  </div>
-                </div>
-                <h3 class="text-lg font-bold text-[var(--color-text)] mb-3">Rapidly Renewable Resource</h3>
-                <p class="text-[var(--color-text)] text-sm leading-relaxed">
-                  Bagasse is the natural fibre left over after sugarcane is harvested. Unlike traditional paper from
-                  trees that can take decades to mature, sugarcane is a rapidly renewable resource that is harvested
-                  every year. By choosing bagasse, you are selecting a truly sustainable material that turns an
-                  agricultural byproduct into a high-quality product, lessening the strain on our planet's forests.
-                </p>
-              </div>
-
-              <div class="text-center">
-                <div class="flex justify-center mb-4">
-                  <div class="w-20 h-20 rounded-full bg-[#F5F7FA] flex items-center justify-center">
-                    <img src="/img/leaf.png" alt="Leaf" class="w-10 h-10">
-                  </div>
-                </div>
-                <h3 class="text-lg font-bold text-[var(--color-text)] mb-3">100% Compostable</h3>
-                <p class="text-[var(--color-text)] text-sm leading-relaxed">
-                  Unlike plastic which pollutes our environment for centuries, our bagasse packaging is certified to be
-                  fully compostable in a matter of months. This process enriches the soil by turning the packaging and
-                  any food scraps inside into nutrient-rich compost, creating a truly circular system that leaves no
-                  waste behind.
-                </p>
-              </div>
-
-              <div class="text-center">
-                <div class="flex justify-center mb-4">
-                  <div class="w-20 h-20 rounded-full bg-[#F5F7FA] flex items-center justify-center">
-                    <img src="/img/link.png" alt="Link" class="w-10 h-10">
-                  </div>
-                </div>
-                <h3 class="text-lg font-bold text-[var(--color-text)] mb-3">Uncompromised Performance</h3>
-                <p class="text-[var(--color-text)] text-sm leading-relaxed">
-                  Our bagasse containers are grease-resistant, cut-resistant, and suitable for a wide range of
-                  temperatures. They are fully microwave and freezer safe, and reliably hold their shape with everything
-                  from hot, saucy dishes to fresh, crisp salads without leaking or becoming soggy. This ensures a
-                  high-quality experience for your customers and protects your brand's reputation for excellence.
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <div data-include="./partials/_footer.html"></div>
+  <!-- footer -->
 
   <script type="module" src="/src/main.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
   <script type="module" src="/src/product-detail.js"></script>
 </body>
 
