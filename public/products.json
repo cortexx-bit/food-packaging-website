@@ -335,9 +335,9 @@
     },
     {
       "name": "HP10 Extra Large Hinged Clamshell Container",
-      "full_description": "Meet the HP10 Box—the most spacious container in our hinged clamshell range. Designed for extra-large, hearty meals, it's the ideal choice for mega burgers, mixed grills, loaded rice boxes, and festival-sized portions. Constructed from durable, food-grade EPS, it provides superior heat retention, structural strength, and leak resistance to keep food secure and fresh during delivery. Perfect for high-volume takeaways, food trucks, and outdoor catering, the HP10 delivers dependable performance and a professional presentation even under demanding conditions.",
+      "full_description": "The HP10 is a 900 ml hinged clamshell made from sugarcane bagasse. Its single compartment and hinged lid make it suitable for large portions, burgers with sides and takeaway meals.",
       "specifications": {
-        "raw_material": "Bagasse + Bamboo",
+        "raw_material": "Bagasse",
         "capacity_ml": 900,
         "weight_g": 30,
         "open_size_mm": "312 x 228 x H46.5",
@@ -371,7 +371,7 @@
           }
         ]
       },
-      "short_description": "The HP10 is our largest clamshell, built to handle serious portions and combo meals with confidence.",
+      "short_description": "A 900 ml bagasse clamshell for large portions and takeaway meals.",
       "categories": [
         "takeaway-containers",
         "thank-you-range"
@@ -428,7 +428,7 @@
     },
     {
       "name": "Fish & Chips Takeaway Container (Medium)",
-      "full_description": "Made from 100% biodegradable sugarcane bagasse, these durable containers provide an eco-conscious solution for fish & chips and other classic takeaway meals. With a 1000ml capacity and sturdy construction, they're certified by multiple environmental standards, ensuring peace of mind for both businesses and environmentally aware customers.",
+      "full_description": "Made from 100% biodegradable sugarcane bagasse, these durable containers provide an eco-conscious solution for fish & chips and other classic takeaway meals. With a 900 ml capacity and sturdy construction, they're certified by multiple environmental standards, ensuring peace of mind for both businesses and environmentally aware customers.",
       "specifications": {
         "raw_material": "Bagasse + Bamboo",
         "capacity_ml": 900,
@@ -439,7 +439,7 @@
       "images": {
         "grid_image": {
           "src": "/img/products/KMZ-TC-FC-MED/grid-image.webp",
-          "alt": "Medium fish and chips bagasse container - 1000ml compostable takeaway box"
+          "alt": "Medium fish and chips bagasse container - 900 ml compostable takeaway box"
         },
         "gallery_images": [
           {
@@ -468,7 +468,7 @@
           }
         ]
       },
-      "short_description": "A 1000ml compostable box for fish & chips, crafted from certified sugarcane bagasse for eco-friendly takeaways.",
+      "short_description": "A 900 ml compostable box for fish & chips, crafted from certified sugarcane bagasse for eco-friendly takeaways.",
       "categories": [
         "fish-and-chip-boxes"
       ],
