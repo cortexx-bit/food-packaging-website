@@ -1,0 +1,37 @@
+import { test, expect } from '@playwright/test'
+import { read } from '../../scripts/site.mjs'
+test.beforeEach(async ({page}) => {
+  await page.route('**/*', r => r.request().url().startsWith('http://127.0.0.1:4260/') ? r.continue() : r.abort())
+})
+test('catalogue, menu and quotation', async ({page}) => {
+  await page.goto('/products.html')
+  await page.locator('#silktide-banner .reject-all').click()
+  await expect(page.locator('.product-card-image')).toHaveCount(10)
+  await page.locator('#products-dropdown-button').press('Enter')
+  await page.getByRole('link',{name:'Burger Boxes',exact:true}).click()
+  await expect(page.locator('.product-card-image')).toHaveCount(6)
+  await expect(page.locator('.product-card-image').first()).toHaveAttribute('alt',read('products').products[0].images.grid_image.alt)
+  await page.locator('.product-card-image').first().click()
+  await page.locator('#request-quote-btn').click()
+  await expect(page.locator('#email-title')).toHaveValue(/Quote request for KMZ/)
+  await expect(page.locator('#google-map')).toBeHidden()
+})
+test('mobile, gallery and sample', async ({page}) => {
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/product.html?id=HP10')
+  await page.locator('#silktide-banner .reject-all').click()
+  await page.locator('#mobile-menu-button').click()
+  await expect(page.locator('#mobile-menu')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.locator('.thumbnail').nth(1).click()
+  await page.locator('#main-image-link').click()
+  await expect(page.locator('.fancybox__container')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.locator('#request-sample-btn').click()
+  await expect(page.locator('#email-title')).toHaveValue('Free Sample Request for KMZ-TC-HP10-TY')
+})
+test('missing category data leaves product visible', async ({page}) => {
+  await page.route('**/categories.json', r => r.abort())
+  await page.goto('/product.html?id=HP10')
+  await expect(page.locator('#product-name')).toContainText('HP10')
+})
