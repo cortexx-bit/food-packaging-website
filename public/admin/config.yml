@@ -1,88 +1,317 @@
-# Use DecapBridge classic auth (required)
 backend:
   name: git-gateway
   repo: cortexx-bit/food-packaging-website
   branch: master
   identity_url: https://auth.decapbridge.com/sites/12ade3f8-39db-4927-ae8c-10960ef4ec59
   gateway_url: https://gateway.decapbridge.com
-
-media_folder: "public/img/uploads"
-public_folder: "/img/uploads"
-
+media_folder: public/img/uploads
+public_folder: /img/uploads
 collections:
-  - name: "products"
-    label: "Products"
+  - name: products
+    label: Products
     files:
-      - name: "products_file"
-        label: "All Products"
-        file: "public/products.json"
-        description: "Add, edit, and manage all products on the website here."
+      - name: products_file
+        label: Products
+        file: public/products.json
         fields:
-          - name: "products"
-            label: "Products"
-            widget: "list"
+          - name: products
+            label: Products
+            widget: list
             summary: "{{fields.sku}} — {{fields.name}}"
             fields:
-              - { label: "SKU (Unique Product Code)", name: "sku", widget: "string", required: true, default: "KMZ-" }
-              - { label: "Is this product in stock?", name: "in_stock", widget: "boolean", default: true }
-              - { label: "Model Number (e.g., HP7); Used in URL path", name: "model_number", widget: "string", required: true }
-              - { label: "Product Name", name: "name", widget: "string", required: true }
-
-              - label: "Images"
-                name: "images"
-                widget: "object"
-                fields:
-                  - label: "Grid Image (for product cards)"
-                    name: "grid_image"
-                    widget: "object"
-                    required: true
-                    fields:
-                      - { label: "Image File", name: "src", widget: "image" }
-                      - { label: "Alt Text", name: "alt", widget: "string" }
-
-                  - label: "Image Gallery"
-                    name: "gallery_images"
-                    widget: "list"
-                    required: true
-                    fields:
-                      - { label: "Image File", name: "src", widget: "image" }
-                      - { label: "Alt Text", name: "alt", widget: "string" }
-
-              - label: "Categories"
-                name: "categories"
-                widget: "relation"
-                collection: "categories"
-                file: "categories_file"
-                search_fields: ["categories.*.name", "categories.*.slug"]
-                display_fields: ["categories.*.name"]
-                value_field: "categories.*.slug"
+              - name: id
+                label: Permanent ID (never change or reuse)
+                widget: string
+                pattern:
+                  - ^[a-z0-9-]+$
+                  - Use a unique lowercase code
+              - name: sku
+                label: SKU
+                widget: string
+              - name: slug
+                label: URL slug
+                widget: string
+                pattern:
+                  - ^[a-z0-9]+(-[a-z0-9]+)*$
+                  - Use lowercase letters, numbers and hyphens
+              - name: model_number
+                label: Legacy model number
+                widget: string
+                required: false
+              - name: name
+                label: Product name
+                widget: string
+              - name: brand
+                label: Brand
+                widget: relation
+                collection: brands
+                file: brands_file
+                search_fields:
+                  - brands.*.name
+                  - brands.*.slug
+                display_fields:
+                  - brands.*.name
+                value_field: brands.*.slug
+                multiple: false
+                required: false
+              - name: categories
+                label: Categories
+                widget: relation
+                collection: categories
+                file: categories_file
+                search_fields:
+                  - categories.*.name
+                  - categories.*.slug
+                display_fields:
+                  - categories.*.name
+                value_field: categories.*.slug
                 multiple: true
                 required: true
-              - { label: "Short Description (for product card)", name: "short_description", widget: "text", required: true }
-              - { label: "Full Description", name: "full_description", widget: "text", required: true }
-
-              - label: "Specifications"
-                name: "specifications"
-                widget: "object"
+              - name: availability
+                label: Availability
+                widget: select
+                options:
+                  - available
+                  - unavailable
+                  - enquire
+                default: enquire
+              - name: short_description
+                label: Summary
+                widget: text
+              - name: full_description
+                label: Description
+                widget: text
+              - name: pack
+                label: Pack details
+                widget: object
+                required: false
+                collapsed: true
                 fields:
-                  - { label: "Raw Material", name: "raw_material", widget: "string", default: "Bagasse + Bamboo" }
-                  - { label: "Capacity (ml)", name: "capacity_ml", widget: "number", value_type: "float", min: 0 }
-                  - { label: "Weight (g)", name: "weight_g", widget: "number", value_type: "float", min: 0 }
-                  - { label: "Open Size (mm)", name: "open_size_mm", widget: "string", default: "/" }
-                  - { label: "Fold Size (mm)", name: "fold_size_mm", widget: "string", default: "/" }
-  - name: "categories"
-    label: "Categories"
+                  - name: quantity
+                    label: Units per pack
+                    widget: number
+                    min: 1
+                    required: false
+                  - name: size
+                    label: Size per unit
+                    widget: number
+                    min: 0
+                    value_type: float
+                    required: false
+                  - name: unit
+                    label: Measurement unit
+                    widget: string
+                    required: false
+                  - name: selling_unit
+                    label: Sold by e.g. case, bag, bottle
+                    widget: string
+                    required: false
+              - name: images
+                label: Images
+                widget: object
+                fields:
+                  - name: grid_image
+                    label: Catalogue image
+                    widget: object
+                    fields:
+                      - name: src
+                        label: Image
+                        widget: image
+                      - name: alt
+                        label: Image description
+                        widget: string
+                  - name: gallery_images
+                    label: Gallery
+                    widget: list
+                    summary: "{{fields.alt}}"
+                    fields:
+                      - name: src
+                        label: Image
+                        widget: image
+                      - name: alt
+                        label: Image description
+                        widget: string
+                      - name: thumbnail
+                        label: Small version
+                        widget: image
+                        required: false
+                    required: false
+              - name: attributes
+                label: Attributes
+                widget: list
+                summary: "{{fields.name}} — {{fields.value}}"
+                fields:
+                  - name: name
+                    label: Label
+                    widget: string
+                  - name: value
+                    label: Value
+                    widget: string
+                required: false
+              - name: featured
+                label: Feature on homepage
+                widget: boolean
+                default: false
+                required: false
+              - name: special_offer
+                label: Special offer
+                widget: boolean
+                default: false
+                required: false
+              - name: sample_available
+                label: Offer a sample
+                widget: boolean
+                default: false
+                required: false
+  - name: categories
+    label: Categories
     files:
-      - name: "categories_file"
-        label: "All Categories"
-        file: "public/categories.json"
-        description: "Add, edit, and manage all categories on the website here."
+      - name: categories_file
+        label: Categories
+        file: public/categories.json
         fields:
-          - name: "categories"
-            label: "Categories"
-            widget: "list"
-            summary: "{{fields.slug}} — {{fields.name}}"
+          - name: categories
+            label: Categories
+            widget: list
+            summary: "{{fields.name}}"
             fields:
-              - { label: "Slug (used in URL path)", name: "slug", widget: "string", required: true }
-              - { label: "Name", name: "name", widget: "string", required: true }
-              - { label: "Description", name: "description", widget: "text", required: true }
+              - name: slug
+                label: URL slug
+                widget: string
+                pattern:
+                  - ^[a-z0-9]+(-[a-z0-9]+)*$
+                  - Use lowercase letters, numbers and hyphens
+              - name: name
+                label: Category name
+                widget: string
+              - name: description
+                label: Description
+                widget: text
+              - name: department
+                label: Department
+                widget: relation
+                collection: departments
+                file: departments_file
+                search_fields:
+                  - departments.*.name
+                  - departments.*.slug
+                display_fields:
+                  - departments.*.name
+                value_field: departments.*.slug
+                multiple: false
+                required: true
+  - name: departments
+    label: Departments
+    files:
+      - name: departments_file
+        label: Departments
+        file: public/departments.json
+        fields:
+          - name: departments
+            label: Departments
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - name: slug
+                label: URL slug
+                widget: string
+                pattern:
+                  - ^[a-z0-9]+(-[a-z0-9]+)*$
+                  - Use lowercase letters, numbers and hyphens
+              - name: name
+                label: Department name
+                widget: string
+              - name: description
+                label: Description
+                widget: text
+  - name: brands
+    label: Brands
+    files:
+      - name: brands_file
+        label: Brands
+        file: public/brands.json
+        fields:
+          - name: brands
+            label: Brands
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - name: slug
+                label: URL slug
+                widget: string
+                pattern:
+                  - ^[a-z0-9]+(-[a-z0-9]+)*$
+                  - Use lowercase letters, numbers and hyphens
+              - name: name
+                label: Brand name
+                widget: string
+  - name: settings
+    label: Business and homepage
+    files:
+      - name: site
+        label: Site details
+        file: public/site.json
+        fields:
+          - name: name
+            label: Trading name
+            widget: string
+          - name: logo
+            label: Logo
+            widget: image
+            required: false
+          - name: origin
+            label: Site URL without trailing slash
+            widget: string
+          - name: legalName
+            label: Registered company
+            widget: string
+          - name: companyNumber
+            label: Company number
+            widget: string
+          - name: vatNumber
+            label: VAT number
+            widget: string
+          - name: email
+            label: Sales email
+            widget: string
+          - name: phone
+            label: UK telephone
+            widget: string
+          - name: whatsapp
+            label: WhatsApp incl. country code, digits only
+            widget: string
+          - name: address
+            label: Warehouse address
+            widget: string
+          - name: location
+            label: Town
+            widget: string
+          - name: coordinates
+            label: Latitude,longitude
+            widget: string
+          - name: hours
+            label: Opening hours
+            widget: text
+            required: false
+          - name: announcement
+            label: Announcement
+            widget: string
+            required: false
+          - name: headline
+            label: Homepage headline
+            widget: string
+          - name: highlight
+            label: Headline accent
+            widget: string
+          - name: intro
+            label: Homepage introduction
+            widget: text
+          - name: hero
+            label: Homepage photo
+            widget: image
+          - name: hero_alt
+            label: Photo description
+            widget: string
+          - name: about
+            label: About the business
+            widget: text

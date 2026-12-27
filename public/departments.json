@@ -1,0 +1,9 @@
+{
+  "departments": [
+    {
+      "slug": "packaging",
+      "name": "Packaging and Disposables",
+      "description": "Takeaway boxes and hinged containers for cafés, restaurants and food trucks."
+    }
+  ]
+}

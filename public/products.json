@@ -3,13 +3,6 @@
     {
       "name": "HP7 (5\") Bagasse Burger Box",
       "full_description": "The ideal eco-friendly solution for takeaways and food trucks. Made from 100% compostable sugarcane bagasse, this sturdy 5x5 inch container is grease-resistant and microwave-safe, keeping food secure and hot from your kitchen to your customer's hands.",
-      "specifications": {
-        "raw_material": "Bagasse + Bamboo",
-        "capacity_ml": 350,
-        "weight_g": 21,
-        "open_size_mm": "/",
-        "fold_size_mm": "127 x 127 x H70"
-      },
       "images": {
         "grid_image": {
           "src": "/img/products/KMZ-CS-HP7-ST/grid-image.webp",
@@ -18,27 +11,33 @@
         "gallery_images": [
           {
             "src": "/img/products/KMZ-CS-HP7-ST/open.webp",
-            "alt": "Open HP7 burger clamshell showing interior food compartment"
+            "alt": "Open HP7 burger clamshell showing interior food compartment",
+            "thumbnail": "/img/products/KMZ-CS-HP7-ST/small/open.webp"
           },
           {
             "src": "/img/products/KMZ-CS-HP7-ST/side-open.webp",
-            "alt": "Open HP7 bagasse container front view with secure latch"
+            "alt": "Open HP7 bagasse container front view with secure latch",
+            "thumbnail": "/img/products/KMZ-CS-HP7-ST/small/side-open.webp"
           },
           {
             "src": "/img/products/KMZ-CS-HP7-ST/above-open.webp",
-            "alt": "Open HP7 5-inch bagasse burger box from above showing interior food compartment"
+            "alt": "Open HP7 5-inch bagasse burger box from above showing interior food compartment",
+            "thumbnail": "/img/products/KMZ-CS-HP7-ST/small/above-open.webp"
           },
           {
             "src": "/img/products/KMZ-CS-HP7-ST/front.webp",
-            "alt": "Closed HP7 5-inch bagasse burger box from front view showing interior food compartment"
+            "alt": "Closed HP7 5-inch bagasse burger box from front view showing interior food compartment",
+            "thumbnail": "/img/products/KMZ-CS-HP7-ST/small/front.webp"
           },
           {
             "src": "/img/products/KMZ-CS-HP7-ST/side.webp",
-            "alt": "Closed HP7 5-inch bagasse burger box from side view showing interior food compartment"
+            "alt": "Closed HP7 5-inch bagasse burger box from side view showing interior food compartment",
+            "thumbnail": "/img/products/KMZ-CS-HP7-ST/small/side.webp"
           },
           {
             "src": "/img/products/KMZ-CS-HP7-ST/above.webp",
-            "alt": "Closed HP7 5-inch bagasse burger box from above view showing interior food compartment"
+            "alt": "Closed HP7 5-inch bagasse burger box from above view showing interior food compartment",
+            "thumbnail": "/img/products/KMZ-CS-HP7-ST/small/above.webp"
           }
         ]
       },
@@ -46,20 +45,37 @@
       "categories": [
         "burger-boxes"
       ],
-      "in_stock": true,
       "sku": "KMZ-CS-HP7-ST",
-      "model_number": "HP7"
+      "model_number": "HP7",
+      "id": "item-kmz-cs-hp7-st",
+      "slug": "hp7-bagasse-burger-box",
+      "availability": "available",
+      "brand": "kmz",
+      "featured": false,
+      "special_offer": false,
+      "sample_available": true,
+      "attributes": [
+        {
+          "name": "Material",
+          "value": "Bagasse + Bamboo"
+        },
+        {
+          "name": "Capacity (ml)",
+          "value": "350"
+        },
+        {
+          "name": "Weight (g)",
+          "value": "21"
+        },
+        {
+          "name": "Folded size (mm)",
+          "value": "127 x 127 x H70"
+        }
+      ]
     },
     {
       "name": "6\" Bagasse Burger Box",
       "full_description": "Elevate your customer's experience with a small touch of gratitude. This clamshell features 'THANK YOU' embossed on the lid, reinforcing your brand's commitment to service. It's fully compostable, durable, and perfect for building customer loyalty.",
-      "specifications": {
-        "raw_material": "Bagasse + Bamboo",
-        "capacity_ml": 450,
-        "weight_g": 21,
-        "open_size_mm": "305 x 152 x H45",
-        "fold_size_mm": "152 x 152 x H76"
-      },
       "images": {
         "grid_image": {
           "src": "/img/products/KMZ-CS-06-TY/grid-image.webp",
@@ -68,23 +84,28 @@
         "gallery_images": [
           {
             "src": "/img/products/KMZ-CS-06-TY/open.webp",
-            "alt": "Open 6\" Thank You burger box showing interior food compartment"
+            "alt": "Open 6\" Thank You burger box showing interior food compartment",
+            "thumbnail": "/img/products/KMZ-CS-06-TY/small/open.webp"
           },
           {
             "src": "/img/products/KMZ-CS-06-TY/side-open.webp",
-            "alt": "6-inch bagasse clamshell - side view with lid open showing hinge design"
+            "alt": "6-inch bagasse clamshell - side view with lid open showing hinge design",
+            "thumbnail": "/img/products/KMZ-CS-06-TY/small/side-open.webp"
           },
           {
             "src": "/img/products/KMZ-CS-06-TY/above-open.webp",
-            "alt": "6\" Thank You burger box - top view of open sugarcane container"
+            "alt": "6\" Thank You burger box - top view of open sugarcane container",
+            "thumbnail": "/img/products/KMZ-CS-06-TY/small/above-open.webp"
           },
           {
             "src": "/img/products/KMZ-CS-06-TY/front.webp",
-            "alt": "Closed 6-inch bagasse burger box - front view showing Thank You embossing"
+            "alt": "Closed 6-inch bagasse burger box - front view showing Thank You embossing",
+            "thumbnail": "/img/products/KMZ-CS-06-TY/small/front.webp"
           },
           {
             "src": "/img/products/KMZ-CS-06-TY/side.webp",
-            "alt": "6\" compostable burger clamshell - side profile of closed container"
+            "alt": "6\" compostable burger clamshell - side profile of closed container",
+            "thumbnail": "/img/products/KMZ-CS-06-TY/small/side.webp"
           }
         ]
       },
@@ -93,20 +114,41 @@
         "burger-boxes",
         "thank-you-range"
       ],
-      "in_stock": true,
       "sku": "KMZ-CS-06-TY",
-      "model_number": "6x6-TY"
+      "model_number": "6x6-TY",
+      "id": "item-kmz-cs-06-ty",
+      "slug": "6-inch-thank-you-burger-box",
+      "availability": "available",
+      "brand": "kmz",
+      "featured": false,
+      "special_offer": false,
+      "sample_available": true,
+      "attributes": [
+        {
+          "name": "Material",
+          "value": "Bagasse + Bamboo"
+        },
+        {
+          "name": "Capacity (ml)",
+          "value": "450"
+        },
+        {
+          "name": "Weight (g)",
+          "value": "21"
+        },
+        {
+          "name": "Open size (mm)",
+          "value": "305 x 152 x H45"
+        },
+        {
+          "name": "Folded size (mm)",
+          "value": "152 x 152 x H76"
+        }
+      ]
     },
     {
       "name": "6\" Bagasse Burger Box",
       "full_description": "Sturdy 6-inch burger boxes crafted from renewable sugarcane fibers. This biodegradable clamshell is the perfect eco-friendly alternative to polystyrene, ideal for food on-the-go. Excellent for burgers, chips, loaded fries, chicken nuggets, and more.",
-      "specifications": {
-        "raw_material": "Bagasse + Bamboo",
-        "capacity_ml": 370,
-        "weight_g": 18,
-        "open_size_mm": "150 x 304 x H45",
-        "fold_size_mm": "/"
-      },
       "images": {
         "grid_image": {
           "src": "/img/products/KMZ-CS-06-ST/grid-image.webp",
@@ -115,27 +157,33 @@
         "gallery_images": [
           {
             "src": "/img/products/KMZ-CS-06-ST/open.webp",
-            "alt": "Open 6\" bagasse burger box showing interior compartment for food"
+            "alt": "Open 6\" bagasse burger box showing interior compartment for food",
+            "thumbnail": "/img/products/KMZ-CS-06-ST/small/open.webp"
           },
           {
             "src": "/img/products/KMZ-CS-06-ST/side-open.webp",
-            "alt": "6-inch sugarcane clamshell - side view with lid open showing hinge"
+            "alt": "6-inch sugarcane clamshell - side view with lid open showing hinge",
+            "thumbnail": "/img/products/KMZ-CS-06-ST/small/side-open.webp"
           },
           {
             "src": "/img/products/KMZ-CS-06-ST/above-open.webp",
-            "alt": "6\" bagasse burger container - top view of open eco-friendly box"
+            "alt": "6\" bagasse burger container - top view of open eco-friendly box",
+            "thumbnail": "/img/products/KMZ-CS-06-ST/small/above-open.webp"
           },
           {
             "src": "/img/products/KMZ-CS-06-ST/front.webp",
-            "alt": "Closed 6-inch bagasse burger box - front view of compostable container"
+            "alt": "Closed 6-inch bagasse burger box - front view of compostable container",
+            "thumbnail": "/img/products/KMZ-CS-06-ST/small/front.webp"
           },
           {
             "src": "/img/products/KMZ-CS-06-ST/side.webp",
-            "alt": "6\" biodegradable burger clamshell - side profile showing secure closure"
+            "alt": "6\" biodegradable burger clamshell - side profile showing secure closure",
+            "thumbnail": "/img/products/KMZ-CS-06-ST/small/side.webp"
           },
           {
             "src": "/img/products/KMZ-CS-06-ST/above.webp",
-            "alt": "Closed 6-inch bagasse burger box - top view of sugarcane takeaway container"
+            "alt": "Closed 6-inch bagasse burger box - top view of sugarcane takeaway container",
+            "thumbnail": "/img/products/KMZ-CS-06-ST/small/above.webp"
           }
         ]
       },
@@ -143,20 +191,37 @@
       "categories": [
         "burger-boxes"
       ],
-      "in_stock": true,
       "sku": "KMZ-CS-06-ST",
-      "model_number": "6x6"
+      "model_number": "6x6",
+      "id": "item-kmz-cs-06-st",
+      "slug": "6-inch-bagasse-burger-box",
+      "availability": "available",
+      "brand": "kmz",
+      "featured": true,
+      "special_offer": false,
+      "sample_available": true,
+      "attributes": [
+        {
+          "name": "Material",
+          "value": "Bagasse + Bamboo"
+        },
+        {
+          "name": "Capacity (ml)",
+          "value": "370"
+        },
+        {
+          "name": "Weight (g)",
+          "value": "18"
+        },
+        {
+          "name": "Open size (mm)",
+          "value": "150 x 304 x H45"
+        }
+      ]
     },
     {
       "name": "HP6 Bagasse Burger Box",
       "full_description": "Heavy-duty HP6 burger boxes engineered from robust sugarcane fibers for maximum performance. A fully compostable, microwave-safe alternative to plastic, featuring a secure lock for reliable transport.",
-      "specifications": {
-        "raw_material": "Bagasse + Bamboo",
-        "capacity_ml": 480,
-        "weight_g": 20,
-        "open_size_mm": "305 x 152 x H49",
-        "fold_size_mm": "155 x 155 x H77"
-      },
       "images": {
         "grid_image": {
           "src": "/img/products/KMZ-CS-HP6-ST/grid-image.webp",
@@ -165,23 +230,28 @@
         "gallery_images": [
           {
             "src": "/img/products/KMZ-CS-HP6-ST/open.webp",
-            "alt": "Open HP6 burger box showing deep interior for saucy meals"
+            "alt": "Open HP6 burger box showing deep interior for saucy meals",
+            "thumbnail": "/img/products/KMZ-CS-HP6-ST/small/open.webp"
           },
           {
             "src": "/img/products/KMZ-CS-HP6-ST/side-open.webp",
-            "alt": "HP6 bagasse container - side view with lid open showing secure hinge"
+            "alt": "HP6 bagasse container - side view with lid open showing secure hinge",
+            "thumbnail": "/img/products/KMZ-CS-HP6-ST/small/side-open.webp"
           },
           {
             "src": "/img/products/KMZ-CS-HP6-ST/above-open.webp",
-            "alt": "HP6 burger clamshell - top view of open compostable food container"
+            "alt": "HP6 burger clamshell - top view of open compostable food container",
+            "thumbnail": "/img/products/KMZ-CS-HP6-ST/small/above-open.webp"
           },
           {
             "src": "/img/products/KMZ-CS-HP6-ST/front.webp",
-            "alt": "Closed HP6 bagasse burger box - front view of eco-friendly takeaway packaging"
+            "alt": "Closed HP6 bagasse burger box - front view of eco-friendly takeaway packaging",
+            "thumbnail": "/img/products/KMZ-CS-HP6-ST/small/front.webp"
           },
           {
             "src": "/img/products/KMZ-CS-HP6-ST/side.webp",
-            "alt": "HP6 sugarcane burger box - side profile showing sturdy construction"
+            "alt": "HP6 sugarcane burger box - side profile showing sturdy construction",
+            "thumbnail": "/img/products/KMZ-CS-HP6-ST/small/side.webp"
           }
         ]
       },
@@ -189,20 +259,41 @@
       "categories": [
         "burger-boxes"
       ],
-      "in_stock": true,
       "sku": "KMZ-CS-HP6-ST",
-      "model_number": "HP6"
+      "model_number": "HP6",
+      "id": "item-kmz-cs-hp6-st",
+      "slug": "hp6-bagasse-burger-box",
+      "availability": "available",
+      "brand": "kmz",
+      "featured": false,
+      "special_offer": false,
+      "sample_available": true,
+      "attributes": [
+        {
+          "name": "Material",
+          "value": "Bagasse + Bamboo"
+        },
+        {
+          "name": "Capacity (ml)",
+          "value": "480"
+        },
+        {
+          "name": "Weight (g)",
+          "value": "20"
+        },
+        {
+          "name": "Open size (mm)",
+          "value": "305 x 152 x H49"
+        },
+        {
+          "name": "Folded size (mm)",
+          "value": "155 x 155 x H77"
+        }
+      ]
     },
     {
       "name": "8\" Bagasse Burger Box",
       "full_description": "Large 8x8 inch clamshell boxes made from 100% compostable sugarcane bagasse, perfect for packing generous portions and full meals. With a spacious 1200ml capacity, this sturdy eco-friendly container is ideal for loaded burgers, family-style sides, large salads, or complete dinner combos. The secure clamshell closure keeps food fresh during transport, while the natural bagasse material provides reliable performance with both hot and cold dishes.",
-      "specifications": {
-        "raw_material": "Bagasse + Bamboo",
-        "capacity_ml": 1200,
-        "weight_g": 37,
-        "open_size_mm": "437 x 203 x H47",
-        "fold_size_mm": "220 x 203 x H76"
-      },
       "images": {
         "grid_image": {
           "src": "/img/products/KMZ-CS-08-TY/grid-image.webp",
@@ -211,23 +302,28 @@
         "gallery_images": [
           {
             "src": "/img/products/KMZ-CS-08-TY/open.webp",
-            "alt": "Open 8\" Thank You burger box showing spacious interior for full meals"
+            "alt": "Open 8\" Thank You burger box showing spacious interior for full meals",
+            "thumbnail": "/img/products/KMZ-CS-08-TY/small/open.webp"
           },
           {
             "src": "/img/products/KMZ-CS-08-TY/side-open.webp",
-            "alt": "8-inch bagasse clamshell - side view with lid open showing large capacity"
+            "alt": "8-inch bagasse clamshell - side view with lid open showing large capacity",
+            "thumbnail": "/img/products/KMZ-CS-08-TY/small/side-open.webp"
           },
           {
             "src": "/img/products/KMZ-CS-08-TY/above.webp",
-            "alt": "Closed 8\" Thank You burger box - top view of sugarcane takeaway container"
+            "alt": "Closed 8\" Thank You burger box - top view of sugarcane takeaway container",
+            "thumbnail": "/img/products/KMZ-CS-08-TY/small/above.webp"
           },
           {
             "src": "/img/products/KMZ-CS-08-TY/front.webp",
-            "alt": "8-inch compostable burger box - front view showing Thank You embossed design"
+            "alt": "8-inch compostable burger box - front view showing Thank You embossed design",
+            "thumbnail": "/img/products/KMZ-CS-08-TY/small/front.webp"
           },
           {
             "src": "/img/products/KMZ-CS-08-TY/side.webp",
-            "alt": "8\" bagasse meal container - side profile of closed eco-friendly box"
+            "alt": "8\" bagasse meal container - side profile of closed eco-friendly box",
+            "thumbnail": "/img/products/KMZ-CS-08-TY/small/side.webp"
           }
         ]
       },
@@ -236,20 +332,41 @@
         "burger-boxes",
         "thank-you-range"
       ],
-      "in_stock": true,
       "sku": "KMZ-CS-08-TY",
-      "model_number": "8x8"
+      "model_number": "8x8",
+      "id": "item-kmz-cs-08-ty",
+      "slug": "8-inch-thank-you-burger-box",
+      "availability": "available",
+      "brand": "kmz",
+      "featured": true,
+      "special_offer": false,
+      "sample_available": true,
+      "attributes": [
+        {
+          "name": "Material",
+          "value": "Bagasse + Bamboo"
+        },
+        {
+          "name": "Capacity (ml)",
+          "value": "1200"
+        },
+        {
+          "name": "Weight (g)",
+          "value": "37"
+        },
+        {
+          "name": "Open size (mm)",
+          "value": "437 x 203 x H47"
+        },
+        {
+          "name": "Folded size (mm)",
+          "value": "220 x 203 x H76"
+        }
+      ]
     },
     {
       "name": "9\" Bagasse Burger Box",
       "full_description": "Large 9x9 inch clamshell boxes made from 100% compostable sugarcane bagasse, perfect for packing generous portions and full meals. With a spacious 1500ml capacity, this sturdy eco-friendly container is ideal for loaded burgers, family-style sides, large salads, or complete dinner combos. The secure clamshell closure keeps food fresh during transport, while the natural bagasse material provides reliable performance with both hot and cold dishes.",
-      "specifications": {
-        "raw_material": "Bagasse + Bamboo",
-        "capacity_ml": 1500,
-        "weight_g": 42,
-        "open_size_mm": "463 x 228 x H47.5",
-        "fold_size_mm": "228 x 228 x H76"
-      },
       "images": {
         "grid_image": {
           "src": "/img/products/KMZ-CS-09-TY/grid-image.webp",
@@ -258,23 +375,28 @@
         "gallery_images": [
           {
             "src": "/img/products/KMZ-CS-09-TY/open.webp",
-            "alt": "Open 9\" Thank You burger box showing extra large interior for family portions"
+            "alt": "Open 9\" Thank You burger box showing extra large interior for family portions",
+            "thumbnail": "/img/products/KMZ-CS-09-TY/small/open.webp"
           },
           {
             "src": "/img/products/KMZ-CS-09-TY/above.webp",
-            "alt": "Closed 9-inch bagasse clamshell - top view showing Thank You embossed lid"
+            "alt": "Closed 9-inch bagasse clamshell - top view showing Thank You embossed lid",
+            "thumbnail": "/img/products/KMZ-CS-09-TY/small/above.webp"
           },
           {
             "src": "/img/products/KMZ-CS-09-TY/above-open.webp",
-            "alt": "9\" sugarcane meal container - top view of open compostable box"
+            "alt": "9\" sugarcane meal container - top view of open compostable box",
+            "thumbnail": "/img/products/KMZ-CS-09-TY/small/above-open.webp"
           },
           {
             "src": "/img/products/KMZ-CS-09-TY/front.webp",
-            "alt": "9-inch bagasse burger box - front view of eco-friendly takeaway packaging"
+            "alt": "9-inch bagasse burger box - front view of eco-friendly takeaway packaging",
+            "thumbnail": "/img/products/KMZ-CS-09-TY/small/front.webp"
           },
           {
             "src": "/img/products/KMZ-CS-09-TY/side.webp",
-            "alt": "9\" compostable meal clamshell - side profile showing sturdy construction"
+            "alt": "9\" compostable meal clamshell - side profile showing sturdy construction",
+            "thumbnail": "/img/products/KMZ-CS-09-TY/small/side.webp"
           }
         ]
       },
@@ -283,20 +405,41 @@
         "burger-boxes",
         "thank-you-range"
       ],
-      "in_stock": true,
       "sku": "KMZ-CS-09-TY",
-      "model_number": "9x9"
+      "model_number": "9x9",
+      "id": "item-kmz-cs-09-ty",
+      "slug": "9-inch-thank-you-burger-box",
+      "availability": "available",
+      "brand": "kmz",
+      "featured": false,
+      "special_offer": false,
+      "sample_available": true,
+      "attributes": [
+        {
+          "name": "Material",
+          "value": "Bagasse + Bamboo"
+        },
+        {
+          "name": "Capacity (ml)",
+          "value": "1500"
+        },
+        {
+          "name": "Weight (g)",
+          "value": "42"
+        },
+        {
+          "name": "Open size (mm)",
+          "value": "463 x 228 x H47.5"
+        },
+        {
+          "name": "Folded size (mm)",
+          "value": "228 x 228 x H76"
+        }
+      ]
     },
     {
       "name": "HP9 (lower lid) Bagasse Container",
       "full_description": "This versatile single-compartment container is designed to hold a complete meal like a burger with a side of chips. Its sustainable bagasse construction is naturally grease-resistant and features a secure lower lid, making it a superior, eco-friendly choice over plastic for a wide range of hot or cold takeaway foods.",
-      "specifications": {
-        "raw_material": "Bagasse + Bamboo",
-        "capacity_ml": 600,
-        "weight_g": 20,
-        "open_size_mm": "275 x 182 x H45",
-        "fold_size_mm": "182 x 136 x H68"
-      },
       "images": {
         "grid_image": {
           "src": "/img/products/KMZ-TC-HP9L-ST/grid-image.webp",
@@ -305,23 +448,28 @@
         "gallery_images": [
           {
             "src": "/img/products/KMZ-TC-HP9L-ST/open.webp",
-            "alt": "Open HP9 meal container showing single compartment for burger and chips"
+            "alt": "Open HP9 meal container showing single compartment for burger and chips",
+            "thumbnail": "/img/products/KMZ-TC-HP9L-ST/small/open.webp"
           },
           {
             "src": "/img/products/KMZ-TC-HP9L-ST/side-open.webp",
-            "alt": "HP9 bagasse container - side view with lower lid open showing hinge design"
+            "alt": "HP9 bagasse container - side view with lower lid open showing hinge design",
+            "thumbnail": "/img/products/KMZ-TC-HP9L-ST/small/side-open.webp"
           },
           {
             "src": "/img/products/KMZ-TC-HP9L-ST/above-open.webp",
-            "alt": "HP9 sugarcane meal box - top view of open compostable takeaway container"
+            "alt": "HP9 sugarcane meal box - top view of open compostable takeaway container",
+            "thumbnail": "/img/products/KMZ-TC-HP9L-ST/small/above-open.webp"
           },
           {
             "src": "/img/products/KMZ-TC-HP9L-ST/front.webp",
-            "alt": "Closed HP9 bagasse meal container - front view of eco-friendly food packaging"
+            "alt": "Closed HP9 bagasse meal container - front view of eco-friendly food packaging",
+            "thumbnail": "/img/products/KMZ-TC-HP9L-ST/small/front.webp"
           },
           {
             "src": "/img/products/KMZ-TC-HP9L-ST/side.webp",
-            "alt": "HP9 compostable container - side profile showing secure lower lid closure"
+            "alt": "HP9 compostable container - side profile showing secure lower lid closure",
+            "thumbnail": "/img/products/KMZ-TC-HP9L-ST/small/side.webp"
           }
         ]
       },
@@ -329,20 +477,41 @@
       "categories": [
         "takeaway-containers"
       ],
-      "in_stock": true,
       "sku": "KMZ-TC-HP9L-ST",
-      "model_number": "HP9 (lower lid)"
+      "model_number": "HP9 (lower lid)",
+      "id": "item-kmz-tc-hp9l-st",
+      "slug": "hp9-low-lid-container",
+      "availability": "available",
+      "brand": "kmz",
+      "featured": false,
+      "special_offer": false,
+      "sample_available": true,
+      "attributes": [
+        {
+          "name": "Material",
+          "value": "Bagasse + Bamboo"
+        },
+        {
+          "name": "Capacity (ml)",
+          "value": "600"
+        },
+        {
+          "name": "Weight (g)",
+          "value": "20"
+        },
+        {
+          "name": "Open size (mm)",
+          "value": "275 x 182 x H45"
+        },
+        {
+          "name": "Folded size (mm)",
+          "value": "182 x 136 x H68"
+        }
+      ]
     },
     {
       "name": "HP10 Extra Large Hinged Clamshell Container",
       "full_description": "The HP10 is a 900 ml hinged clamshell made from sugarcane bagasse. Its single compartment and hinged lid make it suitable for large portions, burgers with sides and takeaway meals.",
-      "specifications": {
-        "raw_material": "Bagasse",
-        "capacity_ml": 900,
-        "weight_g": 30,
-        "open_size_mm": "312 x 228 x H46.5",
-        "fold_size_mm": "229 x 153 x H80"
-      },
       "images": {
         "grid_image": {
           "src": "/img/products/KMZ-TC-HP10-TY/grid-image.webp",
@@ -351,23 +520,28 @@
         "gallery_images": [
           {
             "src": "/img/products/KMZ-TC-HP10-TY/open.webp",
-            "alt": "Open HP10 container showing spacious interior for mega burgers and combo meals"
+            "alt": "Open HP10 container showing spacious interior for mega burgers and combo meals",
+            "thumbnail": "/img/products/KMZ-TC-HP10-TY/small/open.webp"
           },
           {
             "src": "/img/products/KMZ-TC-HP10-TY/side-open.webp",
-            "alt": "HP10 bagasse clamshell - side view with lid open showing large capacity"
+            "alt": "HP10 bagasse clamshell - side view with lid open showing large capacity",
+            "thumbnail": "/img/products/KMZ-TC-HP10-TY/small/side-open.webp"
           },
           {
             "src": "/img/products/KMZ-TC-HP10-TY/above-open.webp",
-            "alt": "HP10 sugarcane container - top view of open eco-friendly meal box"
+            "alt": "HP10 sugarcane container - top view of open eco-friendly meal box",
+            "thumbnail": "/img/products/KMZ-TC-HP10-TY/small/above-open.webp"
           },
           {
             "src": "/img/products/KMZ-TC-HP10-TY/front.webp",
-            "alt": "Closed HP10 bagasse container - front view showing Thank You embossed lid"
+            "alt": "Closed HP10 bagasse container - front view showing Thank You embossed lid",
+            "thumbnail": "/img/products/KMZ-TC-HP10-TY/small/front.webp"
           },
           {
             "src": "/img/products/KMZ-TC-HP10-TY/side.webp",
-            "alt": "HP10 compostable clamshell - side profile of extra large takeaway container"
+            "alt": "HP10 compostable clamshell - side profile of extra large takeaway container",
+            "thumbnail": "/img/products/KMZ-TC-HP10-TY/small/side.webp"
           }
         ]
       },
@@ -376,20 +550,41 @@
         "takeaway-containers",
         "thank-you-range"
       ],
-      "in_stock": true,
       "sku": "KMZ-TC-HP10-TY",
-      "model_number": "HP10"
+      "model_number": "HP10",
+      "id": "item-kmz-tc-hp10-ty",
+      "slug": "hp10-clamshell",
+      "availability": "available",
+      "brand": "kmz",
+      "featured": true,
+      "special_offer": false,
+      "sample_available": true,
+      "attributes": [
+        {
+          "name": "Material",
+          "value": "Bagasse"
+        },
+        {
+          "name": "Capacity (ml)",
+          "value": "900"
+        },
+        {
+          "name": "Weight (g)",
+          "value": "30"
+        },
+        {
+          "name": "Open size (mm)",
+          "value": "312 x 228 x H46.5"
+        },
+        {
+          "name": "Folded size (mm)",
+          "value": "229 x 153 x H80"
+        }
+      ]
     },
     {
       "name": "HP9 Fish & Chips Takeaway Container (Small)",
       "full_description": "Made from 100% biodegradable sugarcane bagasse, these durable containers provide an eco-conscious solution for fish & chips and other classic takeaway meals. With a 600ml capacity and sturdy construction, they're certified by multiple environmental standards, ensuring peace of mind for both businesses and environmentally aware customers.",
-      "specifications": {
-        "raw_material": "Bagasse + Bamboo",
-        "capacity_ml": 600,
-        "weight_g": 20,
-        "open_size_mm": "/",
-        "fold_size_mm": "190 x 150 x H70"
-      },
       "images": {
         "grid_image": {
           "src": "/img/products/KMZ-TC-FC-SML/grid-image.webp",
@@ -398,23 +593,28 @@
         "gallery_images": [
           {
             "src": "/img/products/KMZ-TC-FC-SML/open.webp",
-            "alt": "Open HP9 fish and chips box showing interior for classic takeaway meals"
+            "alt": "Open HP9 fish and chips box showing interior for classic takeaway meals",
+            "thumbnail": "/img/products/KMZ-TC-FC-SML/small/open.webp"
           },
           {
             "src": "/img/products/KMZ-TC-FC-SML/above.webp",
-            "alt": "Closed HP9 fish and chips container - top view of sugarcane eco box"
+            "alt": "Closed HP9 fish and chips container - top view of sugarcane eco box",
+            "thumbnail": "/img/products/KMZ-TC-FC-SML/small/above.webp"
           },
           {
             "src": "/img/products/KMZ-TC-FC-SML/above-open.webp",
-            "alt": "HP9 bagasse fish box - top view of open biodegradable container"
+            "alt": "HP9 bagasse fish box - top view of open biodegradable container",
+            "thumbnail": "/img/products/KMZ-TC-FC-SML/small/above-open.webp"
           },
           {
             "src": "/img/products/KMZ-TC-FC-SML/front.webp",
-            "alt": "HP9 fish and chips takeaway box - front view of compostable packaging"
+            "alt": "HP9 fish and chips takeaway box - front view of compostable packaging",
+            "thumbnail": "/img/products/KMZ-TC-FC-SML/small/front.webp"
           },
           {
             "src": "/img/products/KMZ-TC-FC-SML/side.webp",
-            "alt": "HP9 sugarcane fish container - side profile showing secure closure design"
+            "alt": "HP9 sugarcane fish container - side profile showing secure closure design",
+            "thumbnail": "/img/products/KMZ-TC-FC-SML/small/side.webp"
           }
         ]
       },
@@ -422,20 +622,37 @@
       "categories": [
         "fish-and-chip-boxes"
       ],
-      "in_stock": true,
       "sku": "KMZ-TC-FC-SML",
-      "model_number": "Fish-and-Chips-HP9"
+      "model_number": "Fish-and-Chips-HP9",
+      "id": "item-kmz-tc-fc-sml",
+      "slug": "small-fish-and-chips-container",
+      "availability": "available",
+      "brand": "kmz",
+      "featured": true,
+      "special_offer": false,
+      "sample_available": true,
+      "attributes": [
+        {
+          "name": "Material",
+          "value": "Bagasse + Bamboo"
+        },
+        {
+          "name": "Capacity (ml)",
+          "value": "600"
+        },
+        {
+          "name": "Weight (g)",
+          "value": "20"
+        },
+        {
+          "name": "Folded size (mm)",
+          "value": "190 x 150 x H70"
+        }
+      ]
     },
     {
       "name": "Fish & Chips Takeaway Container (Medium)",
       "full_description": "Made from 100% biodegradable sugarcane bagasse, these durable containers provide an eco-conscious solution for fish & chips and other classic takeaway meals. With a 900 ml capacity and sturdy construction, they're certified by multiple environmental standards, ensuring peace of mind for both businesses and environmentally aware customers.",
-      "specifications": {
-        "raw_material": "Bagasse + Bamboo",
-        "capacity_ml": 900,
-        "weight_g": 33,
-        "open_size_mm": "/",
-        "fold_size_mm": "250 x 155 x H60"
-      },
       "images": {
         "grid_image": {
           "src": "/img/products/KMZ-TC-FC-MED/grid-image.webp",
@@ -444,27 +661,33 @@
         "gallery_images": [
           {
             "src": "/img/products/KMZ-TC-FC-MED/open.webp",
-            "alt": "Open medium fish and chips box showing spacious interior for generous portions"
+            "alt": "Open medium fish and chips box showing spacious interior for generous portions",
+            "thumbnail": "/img/products/KMZ-TC-FC-MED/small/open.webp"
           },
           {
             "src": "/img/products/KMZ-TC-FC-MED/side-open.webp",
-            "alt": "Medium bagasse fish container - side view with lid open showing hinge"
+            "alt": "Medium bagasse fish container - side view with lid open showing hinge",
+            "thumbnail": "/img/products/KMZ-TC-FC-MED/small/side-open.webp"
           },
           {
             "src": "/img/products/KMZ-TC-FC-MED/above.webp",
-            "alt": "Closed medium fish and chips container - top view of eco-friendly packaging"
+            "alt": "Closed medium fish and chips container - top view of eco-friendly packaging",
+            "thumbnail": "/img/products/KMZ-TC-FC-MED/small/above.webp"
           },
           {
             "src": "/img/products/KMZ-TC-FC-MED/above-open.webp",
-            "alt": "Medium sugarcane fish box - top view of open biodegradable container"
+            "alt": "Medium sugarcane fish box - top view of open biodegradable container",
+            "thumbnail": "/img/products/KMZ-TC-FC-MED/small/above-open.webp"
           },
           {
             "src": "/img/products/KMZ-TC-FC-MED/front.webp",
-            "alt": "Medium fish and chips takeaway box - front view of compostable clamshell"
+            "alt": "Medium fish and chips takeaway box - front view of compostable clamshell",
+            "thumbnail": "/img/products/KMZ-TC-FC-MED/small/front.webp"
           },
           {
             "src": "/img/products/KMZ-TC-FC-MED/side.webp",
-            "alt": "Medium bagasse fish container - side profile showing sturdy construction"
+            "alt": "Medium bagasse fish container - side profile showing sturdy construction",
+            "thumbnail": "/img/products/KMZ-TC-FC-MED/small/side.webp"
           }
         ]
       },
@@ -472,9 +695,33 @@
       "categories": [
         "fish-and-chip-boxes"
       ],
-      "in_stock": true,
       "sku": "KMZ-TC-FC-MED",
-      "model_number": "Fish-and-Chips-MED"
+      "model_number": "Fish-and-Chips-MED",
+      "id": "item-kmz-tc-fc-med",
+      "slug": "medium-fish-and-chips-container",
+      "availability": "available",
+      "brand": "kmz",
+      "featured": false,
+      "special_offer": false,
+      "sample_available": true,
+      "attributes": [
+        {
+          "name": "Material",
+          "value": "Bagasse + Bamboo"
+        },
+        {
+          "name": "Capacity (ml)",
+          "value": "900"
+        },
+        {
+          "name": "Weight (g)",
+          "value": "33"
+        },
+        {
+          "name": "Folded size (mm)",
+          "value": "250 x 155 x H60"
+        }
+      ]
     }
   ]
 }
