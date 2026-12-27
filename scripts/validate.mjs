@@ -15,7 +15,7 @@ function unique(items, key) {
 export function validate({products, categories, departments, brands, site}) {
   const files = new Set(readdirSync('public', {recursive:true}).map(f => '/' + f.replaceAll('\\', '/')))
   const checkImage = file => assert(files.has(file) && imagePath(file) === file, 'Invalid image ' + file)
-  for (const key of ['name','phone','legalName','companyNumber','vatNumber','address','location','headline','highlight','intro','hero_alt','about']) assert(text(site[key]), key)
+  for (const key of ['name','phone','legalName','registeredAddress','companyNumber','vatNumber','address','location','headline','highlight','intro','hero_alt','about']) assert(text(site[key]), key)
   assert(new URL(site.origin).origin === site.origin && site.origin.startsWith('https://'), 'Site origin')
   assert(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(site.email) && /^\d{8,15}$/.test(site.whatsapp) && /^[+\d ()-]+$/.test(site.phone), 'Contact details')
   assert(/^-?[\d.]+,-?[\d.]+$/.test(site.coordinates), 'Map coordinates')

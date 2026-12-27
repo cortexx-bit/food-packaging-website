@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { catalogue } from '../../scripts/data.mjs'
 import { categoryUrl, productUrl } from '../../src/services/catalogue.js'
+import { listing } from '../../scripts/storefront.mjs'
 import { basketKey } from '../../src/services/basket.js'
 
 const db = catalogue()
@@ -148,4 +149,33 @@ test('preview rejects local form posts and serves static product details', async
   const p = db.products[0]
   const response = await request.get(productUrl(p))
   expect(await response.text()).toContain(p.sku)
+})
+
+test('a second department can be filtered and paged without changing the real catalogue',async ({page})=>{
+  const sample = {
+    ...db,
+    departments:[...db.departments,{name:'Grocery',slug:'grocery'}],
+    categories:[...db.categories,{name:'Pasta',slug:'pasta',department:'grocery'}],
+    products:[...db.products,...Array.from({length:25},(_,i)=>({
+      ...db.products[0],id:'demo-'+i,slug:'demo-'+i,sku:'DEMO-'+i,name:'Pasta '+i,
+      categories:['pasta'],pack:{quantity:6,size:500,unit:'g',selling_unit:'case'},special_offer:i===0
+    }))]
+  }
+  await page.route('**/products/?*',async route=>{
+    const response = await route.fetch()
+    const html = await response.text()
+    const body = html.replace(/<main id="content">.*?<\/main>/s,()=>'<main id="content">'+listing(sample,{})+'</main>')
+    await route.fulfill({response,body})
+  })
+  await page.goto('/products/?department=grocery')
+  await expect(page.locator('#count')).toHaveText('25 products')
+  await expect(page.locator('.product-card')).toHaveCount(12)
+  await page.getByRole('button',{name:'Next'}).click()
+  await page.reload()
+  await expect(page.getByRole('button',{name:'Page 2 of 3'})).toBeVisible()
+  await page.getByRole('button',{name:'Next'}).click()
+  await expect(page.locator('.product-card')).toHaveCount(1)
+  await page.locator('input[name=offers]').check()
+  await expect(page.locator('.product-card')).toContainText('DEMO-0')
+  await expect(page.locator('.product-card')).toContainText('case · 6 × 500 g')
 })

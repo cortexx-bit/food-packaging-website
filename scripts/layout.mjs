@@ -16,7 +16,7 @@ export function header({site, departments, categories}) {
     <a class="chat" href="https://wa.me/${e(site.whatsapp)}">${icon('chat')} WhatsApp</a></div></div>
     <div class="wrap bar">${logo(site)}
       <form role="search" class="search" action="/products/">
-        <input name="q" type="search" aria-label="Search products" placeholder="Search products, brands or SKUs">
+        <input name="q" type="search" aria-label="Search products" placeholder="Product, brand or SKU">
         <button aria-label="Search">${icon('search')}</button>
       </form>
       <button class="mobile" id="mobile-menu-button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">${icon('menu')}</button>

@@ -23,7 +23,7 @@ collections:
                 label: Permanent ID (never change or reuse)
                 widget: string
                 pattern:
-                  - ^[a-z0-9-]+$
+                  - ^[a-z0-9]+(-[a-z0-9]+)*$
                   - Use a unique lowercase code
               - name: sku
                 label: SKU
@@ -264,6 +264,9 @@ collections:
             widget: string
           - name: legalName
             label: Registered company
+            widget: string
+          - name: registeredAddress
+            label: Registered office address
             widget: string
           - name: companyNumber
             label: Company number
