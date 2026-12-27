@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import { parse } from 'parse5'
 import { readFileSync, readdirSync } from 'node:fs'
-import { origin, paths } from './site.mjs'
+import { paths } from './site.mjs'
+import { read as readData } from './data.mjs'
+const {origin} = readData('site')
 
 const files = new Set(readdirSync('dist', {recursive:true}).map(f => f.replaceAll('\\', '/')))
 const read = file => readFileSync('dist/' + file, 'utf8')

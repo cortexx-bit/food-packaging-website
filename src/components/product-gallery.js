@@ -17,7 +17,7 @@ export function gallery(product) {
   const buttons = images.map((image, i) => {
     const button = element('button', 'thumbnail')
     button.type = 'button'
-    const small = image.thumbnail || image.src.replace(/\/(?!.*\/)/, '/small/')
+    const small = image.thumbnail || image.src
     const thumb = picture({src: small, alt: image.alt}, 'w-full h-full object-contain')
     thumb.onerror = () => {
       thumb.onerror = null

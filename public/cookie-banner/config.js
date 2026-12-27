@@ -18,7 +18,7 @@
         onAccept: () => toggleMaps(true), onReject: () => toggleMaps(false) }
     ],
     text: {
-      banner: { description: '<p>We save your privacy choices on this device. Allow optional Google Maps to see the warehouse map. <a href="/cookie-policy.html">Cookie policy</a></p>' },
+      banner: { description: '<p>We remember your list and privacy choices on this device. Allow optional Google Maps? <a href="/cookie-policy.html">Cookie policy</a></p>' },
       preferences: { title: 'Privacy preferences', description: '<p>Choose which optional services can load.</p>' }
     }
   })

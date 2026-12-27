@@ -1,28 +1,54 @@
 import { defineConfig, loadEnv } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
-import { readdirSync, readFileSync } from 'node:fs'
-import { siteHead, sitemap, paths } from './scripts/site.mjs'
+import { readFileSync } from 'node:fs'
+import { catalogue } from './scripts/data.mjs'
+import { routes, render, filename, extraFiles } from './scripts/site.mjs'
 
 export default defineConfig(({mode}) => {
-  const key = loadEnv(mode, process.cwd()).VITE_MAPS_EMBED_KEY
+  const mapsKey = loadEnv(mode,process.cwd()).VITE_MAPS_EMBED_KEY
+  const data = () => ({...catalogue(), mapsKey})
   return {
-    appType: 'mpa',
-    plugins: [tailwindcss(), {
-      name: 'site-pages',
-      transformIndexHtml: {
-        order: 'pre',
-        handler(html, context) {
-          const partial = name => readFileSync('public/partials/_' + name + '.html', 'utf8')
-          if (key) html = html.replace('id="google-map"', `id="google-map" data-embed="https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(key)}&amp;q=53.18075193492606,-2.9348225701289197"`)
-          return html.replace('<!-- header -->', () => partial('header'))
-            .replace('<!-- footer -->', () => partial('footer'))
-            .replace('<!-- site-head -->', () => siteHead(context.path, html))
-        }
+    appType:'mpa',
+    plugins:[tailwindcss(), {
+      name:'wholesale-pages',
+      enforce:'post',
+      configureServer(server) {
+        server.middlewares.use(async (req,res,next) => {
+          try {
+            const url = new URL(req.url,'http://localhost')
+            const path = url.pathname.replace(/\/index\.html$/, '/')
+            const resource = ['/robots.txt','/favicon/site.webmanifest','/sitemap.xml'].includes(path)
+            if (!resource && (!req.headers.accept?.includes('text/html') || path.startsWith('/admin'))) return next()
+            const db = data()
+            const pages = routes(db)
+            if (resource) {
+              res.setHeader('Content-Type',path.endsWith('xml')?'application/xml':path.endsWith('txt')?'text/plain':'application/manifest+json')
+              return res.end(extraFiles(db,pages)[path])
+            }
+            if (!path.endsWith('/') && pages.has(path+'/')) {
+              res.writeHead(301,{Location:path+'/'+url.search})
+              return res.end()
+            }
+            const page = pages.get(path) || pages.get('/404.html')
+            const shell = await server.transformIndexHtml('/index.html',readFileSync('index.html','utf8'))
+            res.writeHead(pages.has(path)?200:404,{'Content-Type':'text/html; charset=utf-8'})
+            res.end(render(shell,path,page,db))
+          } catch (error) { next(error) }
+        })
       },
-      generateBundle() {
-        this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(paths()) })
+      generateBundle(_,bundle) {
+        const db = data()
+        const pages = routes(db)
+        const shell = bundle['index.html'].source
+        for (const [path,page] of pages) {
+          const source = render(shell,path,page,db)
+          if (path === '/') bundle['index.html'].source = source
+          else this.emitFile({type:'asset',fileName:filename(path),source})
+        }
+        for (const [path,source] of Object.entries(extraFiles(db,pages))) {
+          this.emitFile({type:'asset',fileName:filename(path),source})
+        }
       }
-    }],
-    build: { rollupOptions: { input: readdirSync('.').filter(file => file.endsWith('.html')) } }
+    }]
   }
 })

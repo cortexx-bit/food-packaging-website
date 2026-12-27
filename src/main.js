@@ -1,35 +1,66 @@
 import './style.css'
-import { categoryUrl, getCategories } from './services/catalogue.js'
-import { element } from './utils/dom.js'
+import { gallery } from './components/product-gallery.js'
+import { cataloguePage } from './products.js'
+import { imagePath } from './utils/dom.js'
+import './contact.js'
 
-for (const id of ['mobile-menu', 'mobile-products-dropdown', 'products-dropdown']) {
-  const panel = document.getElementById(id)
-  const button = document.querySelector(`[aria-controls="${id}"]`)
-  if (!panel || !button) continue
-  const close = () => {
-    panel.classList.add('hidden')
-    button.setAttribute('aria-expanded', 'false')
-  }
-  button.addEventListener('click', () => {
-    button.setAttribute('aria-expanded', String(!panel.classList.toggle('hidden')))
-  })
-  document.addEventListener('click', e => {
-    if (!panel.contains(e.target) && !button.contains(e.target)) close()
-  })
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !panel.classList.contains('hidden')) {
-      close()
-      if (id !== 'mobile-products-dropdown') button.focus()
-    }
-  })
+const legacy = document.querySelector('#legacy')
+if (legacy) {
+  const { param,links } = JSON.parse(legacy.textContent)
+  const params = new URLSearchParams(location.search)
+  const path = new Map(links).get(param ? params.get(param) : '')
+  if (param) params.delete(param)
+  location.replace((path || '/404.html') + (params.size ? '?' + params : ''))
 }
 
-getCategories().then(categories => {
-  for (const menu of document.querySelectorAll('[data-categories]')) {
-    for (const category of categories) {
-      const link = element('a', 'block px-4 py-2 hover:underline', category.name)
-      link.href = categoryUrl(category)
-      menu.append(link)
+const panel = document.getElementById('products-dropdown')
+const menu = document.getElementById('mobile-menu')
+const hamburger = document.getElementById('mobile-menu-button')
+const dropdown = document.getElementById('products-dropdown-button')
+function showProducts(open) {
+  panel.hidden = !open
+  dropdown.setAttribute('aria-expanded',String(open))
+}
+function showMenu(open) {
+  menu.classList.toggle('expanded',open)
+  hamburger.setAttribute('aria-expanded',String(open))
+  if (!open) showProducts(false)
+}
+dropdown.onclick = () => showProducts(panel.hidden)
+hamburger.onclick = () => showMenu(!menu.classList.contains('expanded'))
+document.addEventListener('click',event=>{
+  if (!event.target.closest('.browse')) showProducts(false)
+  if (!event.target.closest('#mobile-menu,#mobile-menu-button')) showMenu(false)
+})
+document.addEventListener('keydown',event=>{
+  if (event.key !== 'Escape') return
+  if (!panel.hidden) { showProducts(false); dropdown.focus() }
+  else if (menu.classList.contains('expanded')) { showMenu(false); hamburger.focus() }
+})
+
+document.querySelector('[data-preferences]').onclick = () => {
+  const icon = document.getElementById('silktide-cookie-icon')
+  if (icon) icon.click()
+  else location.assign('/cookie-policy.html')
+}
+
+document.addEventListener('error',event=>{
+  if (event.target instanceof HTMLImageElement && !event.target.src.endsWith('/img/box.png')) {
+    event.target.src='/img/box.png'
+  }
+},true)
+
+if (document.getElementById('catalogue')) cataloguePage()
+const photos = document.getElementById('gallery-data')
+if (photos) gallery({images:JSON.parse(photos.textContent)})
+for (const img of document.querySelectorAll('img[data-hover]')) {
+  const { src,alt } = img
+  const link = img.closest('a')
+  link.onmouseenter = () => {
+    if (matchMedia('(hover:hover)').matches) {
+      img.src = imagePath(img.dataset.hover)
+      img.alt = img.dataset.hoverAlt
     }
   }
-}).catch(() => { /* The static View All link remains available. */ })
+  link.onmouseleave = () => { img.src = src; img.alt = alt }
+}

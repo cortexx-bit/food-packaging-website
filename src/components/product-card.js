@@ -1,22 +1,29 @@
-import { element, picture, imagePath } from '../utils/dom.js'
-import { productUrl } from '../services/catalogue.js'
+import { escape as e, icon } from '../utils/html.js'
+import { packLabel, productUrl, visible } from '../services/catalogue.js'
 
-export function productCard(product) {
-  const link = element('a', 'block p-6 rounded-lg shadow-md hover:shadow-xl border border-gray-200')
-  link.href = productUrl(product)
-  const { grid_image: grid, gallery_images: gallery } = product.images
-  const img = picture(grid, 'product-card-image aspect-square w-full object-cover rounded-lg mb-4')
-  img.width = img.height = 400
-  if (gallery?.length) {
-    for (const [event, data] of [['mouseenter', gallery[0]], ['mouseleave', grid]]) {
-      link.addEventListener(event, () => {
-        img.src = imagePath(data.src)
-        img.alt = data.alt
-      })
-    }
-  }
-  link.append(img, element('h2', 'text-xl font-bold', product.name),
-    element('p', 'my-3 text-sm', product.short_description),
-    element('span', 'text-xs', product.sku), element('span', 'float-right underline', 'Details'))
-  return link
+export const brandName = (p, db) => db.brands.find(b => b.slug === p.brand)?.name || ''
+export function addButton(p) {
+  return visible(p) ? `<button class="add" data-add="${e(p.id)}" aria-label="Add ${e(p.name)} to list">${icon('plus')} Add to list</button>` : '<span class="unavailable">Unavailable</span>'
+}
+export function card(p, db) {
+  const image = p.images.grid_image
+  const hover = p.images.gallery_images?.[0]
+  const categories = db.categories.filter(c => p.categories.includes(c.slug))
+  const brand = brandName(p, db)
+  const keywords = [p.name, p.sku, p.model_number, brand, packLabel(p), ...categories.map(c => c.name)].join(' ')
+  const capacity = p.attributes?.find(a => a.name === 'Capacity (ml)')?.value
+  const label = packLabel(p) || (capacity && capacity + ' ml')
+  return `<article class="product-card" data-keywords="${e(keywords)}" data-name="${e(p.name)}" data-offer="${!!p.special_offer}"
+    data-departments="${e(categories.map(c => c.department).join(' '))}" data-categories="${e(p.categories.join(' '))}"
+    data-brand="${e(p.brand)}" data-availability="${e(p.availability)}">
+    <a href="${productUrl(p)}">
+      <div class="photo">${p.special_offer ? '<strong class="badge">Special offer</strong>' : ''}
+      <img class="product-card-image" width="400" height="400" loading="lazy" decoding="async"
+        src="${e(image.src)}" alt="${e(image.alt)}" ${hover ? `data-hover="${e(hover.src)}" data-hover-alt="${e(hover.alt)}"` : ''}></div>
+      <small>${e(p.sku)}</small>
+      <h3>${e(p.name)}</h3>
+      <span>${e([brand, label, p.availability==='enquire' && 'Check availability'].filter(Boolean).join(' · '))}</span>
+    </a>
+    ${addButton(p)}
+  </article>`
 }
