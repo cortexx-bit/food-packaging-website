@@ -1,7 +1,6 @@
 import { element, imagePath, picture } from '../utils/dom.js'
 
-export function gallery(product) {
-  const images = product.images.gallery_images?.length ? product.images.gallery_images : [product.images.grid_image]
+export function gallery(images) {
   const preview = document.querySelector('#main-product-image')
   const zoom = document.querySelector('#main-image-link')
   const row = document.querySelector('#thumbnail-container')

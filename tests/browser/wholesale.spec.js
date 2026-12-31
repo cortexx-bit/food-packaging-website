@@ -179,3 +179,19 @@ test('a second department can be filtered and paged without changing the real ca
   await expect(page.locator('.product-card')).toContainText('DEMO-0')
   await expect(page.locator('.product-card')).toContainText('case · 6 × 500 g')
 })
+
+test('a saved item with no photos uses the branded placeholder',async ({page})=>{
+  const p = {...db.products[0],images:undefined}
+  await page.route('**/products.json',route=>route.fulfill({json:{products:[p]}}))
+  await page.goto('/')
+  await expect(page).toHaveTitle(db.site.name)
+  for (const logo of ['header','footer']) {
+    await expect(page.locator(logo+' .wordmark img')).toHaveAttribute('alt',db.site.name)
+  }
+  await page.evaluate(([key,id])=>localStorage.setItem(key,JSON.stringify({version:1,items:[{product_id:id,quantity:1}]})),[basketKey,p.id])
+  await page.goto('/enquiry.html')
+  const image = page.locator('.line img')
+  await expect(image).toHaveAttribute('src','/img/image-placeholder.png')
+  await expect(image).toHaveAttribute('alt','Product image coming soon')
+  await expect.poll(()=>image.evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)
+})

@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { parse } from 'yaml'
 import assert from 'node:assert/strict'
 import { catalogue } from './data.mjs'
+import { placeholder } from '../src/services/catalogue.js'
 import { imagePath } from '../src/utils/dom.js'
 import { pathToFileURL } from 'node:url'
 
@@ -19,6 +20,7 @@ export function validate({products, categories, departments, brands, site}) {
   assert(new URL(site.origin).origin === site.origin && site.origin.startsWith('https://'), 'Site origin')
   assert(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(site.email) && /^\d{8,15}$/.test(site.whatsapp) && /^[+\d ()-]+$/.test(site.phone), 'Contact details')
   assert(/^-?[\d.]+,-?[\d.]+$/.test(site.coordinates), 'Map coordinates')
+  checkImage(placeholder.src)
   checkImage(site.hero)
   if (site.logo) checkImage(site.logo)
   for (const group of [products, categories, departments, brands]) {
@@ -39,7 +41,10 @@ export function validate({products, categories, departments, brands, site}) {
     assert(!p.brand || brands.some(b => b.slug === p.brand), 'Brand ' + p.sku)
     assert(Array.isArray(p.categories) && p.categories.length && p.categories.every(id => categories.some(c => c.slug === id)), 'Category ' + p.sku)
     for (const flag of ['special_offer','featured','sample_available']) assert(p[flag] == null || typeof p[flag] === 'boolean', flag)
-    for (const img of [p.images.grid_image, ...p.images.gallery_images || []]) {
+    const grid = p.images?.grid_image
+    const gallery = p.images?.gallery_images ?? []
+    assert(Array.isArray(gallery), 'Invalid gallery ' + p.sku)
+    for (const img of grid?.src ? [grid,...gallery] : gallery) {
       assert(text(img.alt), 'Missing alt ' + p.sku)
       checkImage(img.src)
       if (img.thumbnail) checkImage(img.thumbnail)

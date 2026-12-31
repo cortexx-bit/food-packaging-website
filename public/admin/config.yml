@@ -4,6 +4,7 @@ backend:
   branch: master
   identity_url: https://auth.decapbridge.com/sites/12ade3f8-39db-4927-ae8c-10960ef4ec59
   gateway_url: https://gateway.decapbridge.com
+logo_url: /img/atlas-logo.jpg
 media_folder: public/img/uploads
 public_folder: /img/uploads
 collections:
@@ -108,18 +109,24 @@ collections:
                     required: false
               - name: images
                 label: Images
+                hint: Leave blank to use the Image Coming Soon placeholder.
                 widget: object
+                required: false
                 fields:
                   - name: grid_image
                     label: Catalogue image
                     widget: object
+                    required: false
                     fields:
                       - name: src
                         label: Image
                         widget: image
+                        required: false
                       - name: alt
                         label: Image description
+                        hint: Describe the photo when uploading an image.
                         widget: string
+                        required: false
                   - name: gallery_images
                     label: Gallery
                     widget: list

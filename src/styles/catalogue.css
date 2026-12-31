@@ -11,8 +11,8 @@
 .legal h3 {margin-block:1rem}
 .legal a,.page p a,.page .under,#empty a,.page .actions a:not(.btn) {text-decoration:underline;text-underline-offset:3px}
 .crumbs {display:flex;flex-wrap:wrap;font-size:.875rem;gap:10px;color:var(--muted);margin-bottom:22px}
-.crumbs a+a:before {content:"/";margin-right:10px;color:#83958d}
-.crumbs a:hover {color:var(--forest)}
+.crumbs a+a:before {content:"/";margin-right:10px;color:#8291a3}
+.crumbs a:hover {color:var(--blue)}
 .catalogue-layout {display:grid;grid-template-columns:minmax(200px,240px) minmax(0,1fr);gap:32px;margin-top:36px}
 .catalogue-layout .cards {grid-template-columns:repeat(3,minmax(0,1fr))}
 .filters {align-self:start;border:1px solid var(--rule);padding:20px;border-radius:var(--round)}
@@ -20,17 +20,17 @@
 .filters h2,.split h2 {margin:0;font-size:1.25rem}
 .filters label,.contact-form label,.purchase label {display:block;font-weight:600;font-size:.92rem;margin:0 0 1rem}
 .filters select,.results select,.contact-form input,.page textarea,.purchase input,.counter input {
- display:block;border:1px solid #c7d4ce;font-size:1rem;font-weight:400;width:100%;padding:.65rem .75rem;border-radius:8px;margin-top:5px;background:white
+ display:block;border:1px solid #c3d0db;font-size:1rem;font-weight:400;width:100%;padding:.65rem .75rem;border-radius:8px;margin-top:5px;background:white
 }
 .page label.check {display:flex;align-items:center;font-size:.94rem;cursor:pointer;margin-top:20px;gap:.6rem}
-.check input {width:18px;height:18px;accent-color:var(--forest)}
+.check input {width:18px;height:18px;accent-color:var(--blue)}
 .under {font-size:.875rem}
 .results {margin-bottom:20px}
 .results select {margin:0;width:auto;font-size:.9rem}
 #pages {margin:2rem auto;display:flex;gap:6px;justify-content:center}
 #pages button {font-size:.85rem;padding:6px 10px}
 .product-card {display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:var(--round);padding:14px;min-width:0;transition:box-shadow .2s}
-.product-card:hover {box-shadow:0 6px 20px #102b2312}
+.product-card:hover {box-shadow:0 6px 20px #0b263c12}
 .product-card>a {display:block;flex:1}
 .photo {position:relative;overflow:hidden;border-radius:10px;margin-bottom:14px;background:var(--paper)}
 .photo img {display:block;width:100%;object-fit:cover;aspect-ratio:1}
@@ -43,11 +43,12 @@
 .detail,.split {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px)}
 .detail h1 {margin-top:14px;font-size:clamp(2rem,3.2vw,3.2rem)}
 .detail p {line-height:1.7}
-#main-image-link img {width:100%;aspect-ratio:1;object-fit:contain;border-radius:var(--round);cursor:zoom-in}
+#main-product-image {width:100%;aspect-ratio:1;object-fit:contain;border-radius:var(--round)}
+#main-image-link img {cursor:zoom-in}
 #thumbnail-container {display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
 .thumbnail {border:2px solid transparent;border-radius:10px;overflow:hidden;aspect-ratio:1}
 .thumbnail img {width:100%;height:100%;object-fit:cover}
-.thumbnail[aria-pressed=true] {border-color:var(--forest)}
+.thumbnail[aria-pressed=true] {border-color:var(--blue)}
 .purchase,.purchase label {display:flex;align-items:center;gap:12px}
 .purchase {margin-block:24px;flex-wrap:wrap}
 .purchase label {margin:0}
@@ -60,7 +61,7 @@
 .contact-form .btn {width:100%;margin-top:12px}
 .split h2 {margin-bottom:18px}
 #form-error,.error {color:#94361f}
-#toast {position:fixed;z-index:40;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:15px;max-width:90%;border-radius:12px;box-shadow:0 5px 20px #0002;background:var(--pine);color:white;padding:16px 22px;font-size:.92rem}
+#toast {position:fixed;z-index:40;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:15px;max-width:90%;border-radius:12px;box-shadow:0 5px 20px #0002;background:var(--navy);color:white;padding:16px 22px;font-size:.92rem}
 #toast:empty {display:none}
 #toast a {color:var(--gold);font-weight:bold;white-space:nowrap}
 .line {display:grid;grid-template-columns:80px minmax(0,1fr) auto;align-items:center;gap:14px;padding-block:18px;border-bottom:1px solid var(--rule)}

@@ -37,8 +37,8 @@ test('bad records fail validation', () => {
   for (const changes of [{sku:products[1].sku},{categories:['invalid']},{availability:'false'},{pack:{quantity:0}},{brand:'unknown'},{id:products[1].id}]) {
     assert.throws(() => validate({...db,products:[{...products[0], ...changes}, ...products.slice(1)]}))
   }
-  assert.equal(imagePath('https://example.org/pic.jpg'), '/img/box.png')
-  assert.equal(imagePath('/img/../file.png'), '/img/box.png')
+  assert.equal(imagePath('https://example.org/pic.jpg'), '/img/image-placeholder.png')
+  assert.equal(imagePath('/img/../file.png'), '/img/image-placeholder.png')
 })
 
 test('encoding survives quotation marks and markup', () => {
@@ -65,4 +65,30 @@ test('list storage rejects bad data, persists IDs only and omits unavailable lin
   const lines = resolveList(items,[p,{...products[1],availability:'unavailable'}])
   assert.equal(lines.filter(r=>r.available).length,1)
   assert.equal(formatList(lines),p.sku+' | '+p.name+' | '+(packLabel(p) || 'Pack size to confirm')+' | Quantity 3')
+})
+
+test('products without photos use the placeholder across the storefront', () => {
+  for (const images of [undefined, null, {}, {grid_image:{src:''}, gallery_images:[]}]) {
+    const p = {...products[0], images, featured:true}
+    const sample = {...db, products:[p]}
+    validate(sample)
+    const pages = routes(sample)
+    for (const path of ['/', '/products/', productUrl(p)]) {
+      const html = render('<!-- metadata --><!-- storefront -->',path,pages.get(path),sample)
+      assert(html.includes('src="/img/image-placeholder.png"'))
+      if (path === productUrl(p)) {
+        assert(html.includes('content="'+db.site.origin+'/img/image-placeholder.png"'))
+        assert(!html.includes('id="main-image-link"'))
+      }
+    }
+  }
+})
+
+test('gallery-only products use their first photo and real images still require alt text', () => {
+  const img = {src:'/img/takeaway.webp',alt:'Takeaway box'}
+  const p = {...products[0],images:{gallery_images:[img]}}
+  validate({...db,products:[p]})
+  assert(card(p,db).includes('src="'+img.src+'"'))
+  const broken = {...p,images:{grid_image:{src:img.src}}}
+  assert.throws(()=>validate({...db,products:[broken]}), /Missing alt/)
 })

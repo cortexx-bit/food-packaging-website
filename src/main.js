@@ -1,3 +1,4 @@
+import { placeholder } from './services/catalogue.js'
 import './style.css'
 import { gallery } from './components/product-gallery.js'
 import { cataloguePage } from './products.js'
@@ -46,14 +47,15 @@ document.querySelector('[data-preferences]').onclick = () => {
 }
 
 document.addEventListener('error',event=>{
-  if (event.target instanceof HTMLImageElement && !event.target.src.endsWith('/img/box.png')) {
-    event.target.src='/img/box.png'
-  }
+  const image = event.target
+  if (!(image instanceof HTMLImageElement) || image.src.endsWith(placeholder.src)) return
+  image.src = placeholder.src
+  image.alt = placeholder.alt
 },true)
 
 if (document.getElementById('catalogue')) cataloguePage()
 const photos = document.getElementById('gallery-data')
-if (photos) gallery({images:JSON.parse(photos.textContent)})
+if (photos) gallery(JSON.parse(photos.textContent))
 for (const img of document.querySelectorAll('img[data-hover]')) {
   const { src,alt } = img
   const link = img.closest('a')

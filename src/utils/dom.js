@@ -1,3 +1,5 @@
+import { placeholder } from '../services/catalogue.js'
+
 export function element(tag, className = '', text = '') {
   const node = document.createElement(tag)
   node.className = className
@@ -6,7 +8,7 @@ export function element(tag, className = '', text = '') {
 }
 
 export function imagePath(path) {
-  return typeof path === 'string' && /^\/img\/(?:[\w -]+\/)*[\w .()-]+\.(?:jpe?g|webp|png|avif)$/i.test(path) ? path : '/img/box.png'
+  return typeof path === 'string' && /^\/img\/(?:[\w -]+\/)*[\w .()-]+\.(?:jpe?g|webp|png|avif)$/i.test(path) ? path : placeholder.src
 }
 
 export function picture(data, className) {

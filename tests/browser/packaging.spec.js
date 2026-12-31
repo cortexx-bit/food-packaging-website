@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { productImages } from '../../src/services/catalogue.js'
 import { read } from '../../scripts/data.mjs'
 const {products} = read('products')
 const burgers = products.filter(p => p.categories.includes('burger-boxes'))
@@ -12,7 +13,7 @@ test('catalogue, menu and quotation', async ({page}) => {
   await page.locator('#products-dropdown-button').press('Enter')
   await page.locator('#products-dropdown').getByText('Burger Boxes',{exact:true}).click()
   await expect(page.locator('.product-card-image')).toHaveCount(Math.min(burgers.length,12))
-  await expect(page.locator('.product-card-image').first()).toHaveAttribute('alt',burgers[0].images.grid_image.alt)
+  await expect(page.locator('.product-card-image').first()).toHaveAttribute('alt',productImages(burgers[0]).grid.alt)
   await page.locator('.product-card-image').first().click()
   await page.locator('#request-quote-btn').click()
   await expect(page.locator('#email-title')).toHaveValue('Quote request for '+burgers[0].sku)

@@ -1,6 +1,6 @@
 import { element, picture } from './utils/dom.js'
 import { basket, encodeList, resolveList, formatList, validQuantity } from './services/basket.js'
-import { packLabel, productUrl } from './services/catalogue.js'
+import { packLabel, productImages, productUrl } from './services/catalogue.js'
 
 const byId = id => document.getElementById(id)
 const list = basket()
@@ -61,7 +61,7 @@ document.addEventListener('click', event => {
 function line({id,product,quantity,available}) {
   const row = element('article','line')
   row.dataset.item = id
-  const image = product?.images.grid_image
+  const image = product && productImages(product).grid
   row.append(image ? picture(image,'') : element('span'))
   const summary = element('div')
   if (product) {

@@ -1,10 +1,10 @@
-# Cash & carry catalogue
+# Atlas Cash & Carry catalogue
 
 A Vite, Tailwind CSS and vanilla JavaScript storefront with a Git-backed JSON catalogue.
 Decap CMS edits the data. Vite renders the public pages at build time. Customers can
 request quotes and samples or send a list of products without creating an account.
 
-The current name, domain and photographs are provisional. The only supplied department is
+The trading name and logo are confirmed. The existing email and domain remain in use pending confirmation. The only supplied department is
 Packaging and Disposables. See [the roadmap and release checklist](ROADMAP.md) before publishing.
 
 ## Run locally
@@ -66,7 +66,9 @@ Use `unavailable` to disable adding a product, `enquire` for uncertain availabil
 `sample_available`, `featured` and `special_offer` where appropriate.
 
 A pack can include `selling_unit`, `quantity`, `size` and `unit`. For example, a case of six
-500 g packs has quantity 6, size 500 and unit g. Omit unknown values. Each image needs a
+500 g packs has quantity 6, size 500 and unit g. Omit unknown values.
+
+Product photos are optional. If the catalogue image is blank, the first gallery photo is used. If both are blank, the site displays `/img/image-placeholder.png` on cards, product pages and saved lists. Uploading a photo replaces the placeholder automatically. Each uploaded image needs a
 local /img/ path and descriptive alt text. Use PNG, JPEG, WebP or AVIF. Gallery thumbnails
 are optional. The homepage groups products by category until multiple departments exist.
 

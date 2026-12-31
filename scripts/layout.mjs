@@ -4,8 +4,8 @@ import { categoryUrl, departmentUrl } from '../src/services/catalogue.js'
 export const phone = site => 'tel:' + site.phone.replace(/[ ()-]/g, '')
 export const directions = site => 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(site.coordinates)
 const logo = site => `<a class="wordmark" href="/">${site.logo
-  ? `<img src="${e(site.logo)}" alt="${e(site.name)}">`
-  : `<b>${e(site.name)}</b><span>Cash &amp; Carry</span>`}<i class="sr-only"> home</i></a>`
+  ? `<img src="${e(site.logo)}" alt="${e(site.name)}" ${site.logo === '/img/atlas-logo.jpg' ? 'srcset="/favicon/android-chrome-192x192.png 1x, /favicon/android-chrome-512x512.png 2x"' : ''}>`
+  : `<b>${e(site.name)}</b>`}<i class="sr-only"> home</i></a>`
 
 export function header({site, departments, categories}) {
   const links = departments.map(d => `<section><a href="${departmentUrl(d)}">${e(d.name)}</a>
@@ -49,7 +49,7 @@ export function footer(site) {
     <section>${logo(site)}<p>${e(site.address)}</p></section>
     <nav aria-label="Footer"><a href="/products/">All products</a><a href="/about.html">About us</a><a href="/contact.html">Contact us</a><a href="/enquiry.html">My list</a></nav>
     <section><a href="mailto:${e(site.email)}">${e(site.email)}</a><a href="${phone(site)}">${e(site.phone)}</a><a href="https://wa.me/${e(site.whatsapp)}">Chat on WhatsApp</a><button data-preferences>Privacy preferences</button></section>
-    <div class="legal-links"><small>© ${new Date().getFullYear()} ${e(site.legalName)} · Company ${e(site.companyNumber)} · VAT ${e(site.vatNumber)}</small>
+    <div class="legal-links"><small>© ${new Date().getFullYear()} ${e(site.name)} · ${e(site.legalName)} · Company ${e(site.companyNumber)} · VAT ${e(site.vatNumber)}</small>
     <a href="/privacy.html">Privacy</a><a href="/cookie-policy.html">Cookies</a><a href="/terms-of-use.html">Terms</a></div>
     </div></footer><div id="toast" role="status"></div>`
 }

@@ -1,3 +1,13 @@
+export const placeholder = { src:'/img/image-placeholder.png', alt:'Product image coming soon' }
+
+// Decap can omit the images object or save an empty catalogue image.
+export function productImages(product) {
+  const images = product.images
+  const gallery = images?.gallery_images || []
+  const grid = images?.grid_image?.src ? images.grid_image : gallery[0] || placeholder
+  return { grid, gallery }
+}
+
 export const visible = product => product.availability !== 'unavailable'
 export const productUrl = product => '/product/' + product.slug + '/'
 export const departmentUrl = department => '/products/' + department.slug + '/'

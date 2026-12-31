@@ -28,7 +28,8 @@ Keep catalogue data and templates from the same release together.
 
 ### Business inputs and catalogue import
 
-- [ ] Replace the provisional KMZ wordmark, favicon, generated homepage image and copy with approved brand materials where required. Confirm the new trading name and canonical domain.
+- [x] Apply the Atlas Cash & Carry name, logo, icons and default product placeholder.
+- [ ] Confirm the canonical domain, email, homepage photograph and copy.
 - [ ] Confirm registered company details, warehouse address, hours, telephone, WhatsApp, inbox, sample policy and pack sizes. Check supplier evidence for material, food use, compostability and certification claims.
 - [ ] Obtain a representative inventory export. Agree which identifier stays stable across exports, leading zeros, character encoding, units, variant rows, department and brand mappings, and image sources.
 - [ ] Map approved columns to the schema in [README.md](README.md). Prepare a dry run in an isolated branch. Match by permanent ID, report duplicate or missing SKUs and references, and flag missing rows for review. Never delete omitted items automatically.

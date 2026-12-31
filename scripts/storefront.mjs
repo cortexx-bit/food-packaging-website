@@ -1,5 +1,5 @@
 import { icon, escape as e, json } from '../src/utils/html.js'
-import { categoryUrl, departmentUrl, contactUrl, visible, packLabel } from '../src/services/catalogue.js'
+import { categoryUrl, departmentUrl, contactUrl, visible, packLabel, productImages, placeholder } from '../src/services/catalogue.js'
 import { card, addButton, brandName } from '../src/components/product-card.js'
 import { visit } from './layout.mjs'
 
@@ -20,13 +20,15 @@ export function home(db) {
     const ids = group.department ? [group.slug] : categories.filter(c => c.department === group.slug).map(c => c.slug)
     const members = available.filter(p => p.categories.some(id => ids.includes(id)))
     if (!members.length) return ''
-    const image = group.image || members[0].images.gallery_images?.[0]?.thumbnail || members[0].images.grid_image.src
+    const illustrated = members.find(p => productImages(p).grid.src !== placeholder.src)
+    const photo = illustrated && productImages(illustrated)
+    const image = group.image || photo?.gallery[0]?.thumbnail || photo?.grid.src || placeholder.src
     return `<a href="${group.department ? categoryUrl(group) : departmentUrl(group)}">
       <h3>${e(group.name)}</h3><span>${icon('arrow')}</span>
-      <img width="200" height="200" src="${e(image)}" alt=""></a>`
+      <img width="200" height="200" src="${e(image)}" ${image === placeholder.src ? 'class="coming-soon"' : ''} alt=""></a>`
   }).join('')
   return `<section class="hero">
-    <div class="wrap"><div class="hero-copy"><span class="kicker">${e(site.location)} cash &amp; carry</span>
+    <div class="wrap"><div class="hero-copy"><span class="kicker">${e(site.name)} · ${e(site.location)}</span>
       <h1>${e(site.headline)} <em>${e(site.highlight)}</em></h1>
       <p>${e(site.intro)}</p>
       <div class="actions"><a href="/products/" class="btn gold">Browse products ${icon('arrow')}</a><a href="#visit">${icon('pin')} Find us</a></div></div></div>
@@ -75,17 +77,20 @@ export function listing(db, route) {
 
 export function detail(db, p) {
   const categories = db.categories.filter(c => p.categories.includes(c.slug))
-  const pictures = p.images.gallery_images?.length ? p.images.gallery_images : [p.images.grid_image]
+  const {grid,gallery} = productImages(p)
+  const pictures = gallery.length ? gallery : [grid]
+  const main = pictures[0]
+  const photo = `<img id="main-product-image" width="680" height="680" src="${e(main.src)}" alt="${e(main.alt)}" fetchpriority="high">`
   const related = db.products.filter(other => other.id !== p.id && visible(other) && p.categories.some(id => other.categories.includes(id)))
   return `<div class="wrap page">
     ${breadcrumb(`<a href="${categoryUrl(categories[0])}">${e(categories[0].name)}</a>`)}
     <div class="detail">
-    <section aria-label="Product photos"><a id="main-image-link" href="${e(pictures[0].src)}">
-      <img id="main-product-image" width="680" height="680" src="${e(pictures[0].src)}" alt="${e(pictures[0].alt)}" fetchpriority="high"></a>
+    <section aria-label="Product photos">${main.src === placeholder.src ? photo : `
+      <a id="main-image-link" href="${e(main.src)}">${photo}</a>
       <div id="thumbnail-container"></div>
-      <script id="gallery-data" type="application/json">${json(p.images)}</script>
+      <script id="gallery-data" type="application/json">${json(pictures)}</script>`}
     </section>
-    <section><span class="kicker">${e(brandName(p,db))} · ${e(p.sku)}</span>
+    <section><span class="kicker">${e([brandName(p,db),p.sku].filter(Boolean).join(' · '))}</span>
       <h1 id="product-name">${e(p.name)}</h1>
       <strong>${e(packLabel(p))}</strong><p>${e(p.full_description)}</p>
       ${p.availability === 'enquire' ? '<p>Contact us to confirm availability.</p>' : ''}
